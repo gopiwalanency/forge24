@@ -1,21 +1,31 @@
 # Forge 24
 
-Website for Forge 24, a PR and brand communication agency. Single-file HTML site, no build step.
+Website for Forge 24, a PR and brand communication agency. Built with React and Vite.
 
 ## Run locally
-Open `index.html` in your browser.
+Needs Node.js 20.19 or newer.
 
-## Deploy with GitHub Pages
-1. Push this repo to GitHub.
-2. Repo Settings > Pages > Source: Deploy from a branch > `main` / `(root)`.
-3. Your site goes live at `https://<your-username>.github.io/<repo-name>/`.
+```
+npm install
+npm run dev
+```
+
+## Build
+`npm run build` writes the finished site to `dist/`. `npm run preview` serves that build locally.
+
+## Deploy
+Vercel builds and deploys it using `vercel.json`. For any other host, upload the contents of `dist/`.
 
 ## Edit
-Contact details, clients, testimonials and case studies are placeholders inside `index.html`. Replace them with your own.
-# forge24
+- Text, services, figures and testimonials: `src/data/content.js`
+- Page sections: `src/sections/`
+- Header, footer and intro animation: `src/components/`
+- Styles and colours: `src/styles.css`
+
+The figures, testimonials and footer contact details are placeholders. The contact form is not connected to an inbox yet: it shows a thank-you message but does not send anything.
 
 ## Photo credits
-Card images in `assets/cards/` (via Openverse):
+Card images in `src/assets/cards/` (via Openverse):
 - On Air: "Music Radio Creative" on Flickr, CC BY – https://www.flickr.com/photos/74811153@N07/12476675213
 - Breaking Story: "NS Newsflash" on Flickr, CC BY – https://www.flickr.com/photos/62693815@N03/6277337422
 - Press Kit: "NASA Goddard Photo and Video" on Flickr, CC BY – https://www.flickr.com/photos/24662369@N07/3726613993
