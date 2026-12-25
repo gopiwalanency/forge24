@@ -92,3 +92,59 @@
   color: rgb(var(--base));
   box-shadow: inset 0 0 0 1px rgb(var(--fg));
 }
+
+/* Theme switch: the new theme bursts out from the click (src/lib/themeFlash.js) */
+.theme-flash *,
+.theme-flash *::before,
+.theme-flash *::after {
+  transition: none !important;
+}
+.theme-flash-ring {
+  position: fixed;
+  left: calc(var(--flash-x) - 100px);
+  top: calc(var(--flash-y) - 100px);
+  width: 200px;
+  height: 200px;
+  border: 2px solid var(--color-ember);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--color-ember), inset 0 0 10px var(--color-ember);
+  pointer-events: none;
+  view-transition-name: theme-flash-ring;
+}
+.theme-flash::view-transition {
+  pointer-events: none;
+}
+.theme-flash::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-flash::view-transition-new(root) {
+  animation: theme-flash 0.5s cubic-bezier(0.45, 0, 0.2, 1) both;
+  mix-blend-mode: normal;
+}
+.theme-flash::view-transition-new(theme-flash-ring) {
+  animation: theme-flash-ring 0.5s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+@keyframes theme-flash {
+  from {
+    clip-path: circle(0 at var(--flash-x) var(--flash-y));
+    filter: brightness(1.7);
+  }
+  to {
+    clip-path: circle(var(--flash-r) at var(--flash-x) var(--flash-y));
+    filter: brightness(1);
+  }
+}
+@keyframes theme-flash-ring {
+  from {
+    transform: scale(0);
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(var(--flash-scale));
+    opacity: 0;
+  }
+}
