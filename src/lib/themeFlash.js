@@ -4,7 +4,7 @@ const RING_SIZE = 200;
 const root = document.documentElement;
 let latest = null;
 
-// Runs change() so the new theme bursts out in a circle from the click.
+// Runs change() so light bursts out in a circle from the click, and dark closes back into it.
 // The animation itself is in styles.css, under "Theme switch".
 export default function themeFlash(event, change) {
   if (reducedMotion || !document.startViewTransition) {
