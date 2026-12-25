@@ -82,3 +82,13 @@
 .page-top + .sec > .plus {
   display: none;
 }
+
+/* Outline buttons: on hover the fill is the text colour, so the text takes the page colour */
+.btn-ghost::before {
+  background: rgb(var(--fg));
+}
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+  color: rgb(var(--base));
+  box-shadow: inset 0 0 0 1px rgb(var(--fg));
+}

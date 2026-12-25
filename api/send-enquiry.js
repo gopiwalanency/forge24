@@ -12,20 +12,6 @@ const sameSite = (request) => {
   return URL.canParse(origin) && new URL(origin).host === request.headers.get('host');
 };
 
-// Temporary: says which setting name the site cannot find. Never includes a value
-// or any other name found in Vercel. Remove once enquiries arrive.
-const settingState = (name) => {
-  if (name in process.env) return process.env[name].trim() ? 'found' : 'empty';
-  const letters = (text) => text.toUpperCase().replace(/[^A-Z]/g, '');
-  const misspelled = Object.keys(process.env).some((key) => letters(key) === letters(name));
-  return misspelled ? 'name misspelled' : 'not found';
-};
-const settingsReport = () => ({
-  environment: process.env.VERCEL_ENV ?? 'local',
-  EMAIL_USER: settingState('EMAIL_USER'),
-  EMAIL_APP_PASSWORD: settingState('EMAIL_APP_PASSWORD'),
-});
-
 export async function POST(request) {
   if (!sameSite(request)) return reply(403, 'wrong-site');
 
@@ -45,9 +31,7 @@ export async function POST(request) {
   const tooLong = Object.keys(MAX_LENGTH).some((key) => enquiry[key].length > MAX_LENGTH[key]);
   if (tooLong || Object.keys(validateEnquiry(enquiry)).length) return reply(400, 'invalid');
 
-  if (!emailIsSetUp()) {
-    return Response.json({ error: 'not-set-up', settings: settingsReport() }, { status: 503 });
-  }
+  if (!emailIsSetUp()) return reply(503, 'not-set-up');
 
   try {
     await sendEmail(enquiry);
