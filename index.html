@@ -1,12 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23080808'/%3E%3Ctext x='32' y='29' font-family='Arial Black,Arial' font-weight='900' font-size='15' fill='%23fff' text-anchor='middle'%3EFORGE%3C/text%3E%3Ctext x='32' y='49' font-family='Arial Black,Arial' font-weight='900' font-size='20' fill='%23ED1734' text-anchor='middle'%3E24%3C/text%3E%3C/svg%3E">
-<title>Forge 24 – PR &amp; Brand Communication</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORGE24 | Reputations forged to carry weight</title>
+<meta name="description" content="FORGE24 is a PR and strategic communications agency. We shape stories, build credibility and create meaningful visibility for individuals and businesses that deserve to be recognised.">
+<meta name="theme-color" content="#080808">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FORGE24">
+<meta property="og:title" content="FORGE24 | PR &amp; Strategic Communications. Built for the Bold.">
+<meta property="og:description" content="FORGE24 is a PR and strategic communications agency. We shape stories, build credibility and create meaningful visibility for individuals and businesses that deserve to be recognised.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+// Runs before first paint so the saved theme and the opening logo do not flash.
+(function () {
+  var d = document.documentElement;
+  d.classList.add('js');
+  try {
+    if (localStorage.getItem('f24-theme') === 'light') {
+      d.setAttribute('data-theme', 'light');
+      d.style.colorScheme = 'light';
+    }
+  } catch (e) {}
+  d.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'no-loader' : 'intro-on');
+})();
+</script>
 </head>
 <body>
 <div id="root"></div>

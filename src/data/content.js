@@ -1,160 +1,141 @@
-import brandLaunch from '../assets/cards/brand-launch.jpg';
-import breakingStory from '../assets/cards/breaking-story.jpg';
-import goLive from '../assets/cards/go-live.jpg';
-import onAir from '../assets/cards/on-air.jpg';
-import pressKit from '../assets/cards/press-kit.jpg';
-import trustedVoices from '../assets/cards/trusted-voices.jpg';
-
-// All editable site copy lives in this file.
-
-export const PAGES = ['home', 'about', 'services', 'public-media-relations', 'contact'];
-
-export const SERVICES = [
+export const BENEFITS = [
   {
-    slug: 'corporate-reputation-advisory',
-    title: 'Corporate Reputation Management',
-    summary:
-      'We build resilient brand perception through strategic positioning, trusted visibility and agile reputation control.',
-    highlights: ['Reputation Mapping', 'Stakeholder Trust'],
-    deliverables: ['Reputation audits', 'Stakeholder engagement', 'Leadership positioning', 'Perception tracking'],
+    icon: 'visibility',
+    title: 'Visibility.',
+    text: 'Be found where your audience already reads, listens and watches.',
   },
   {
-    slug: 'strategic-communication',
-    title: 'Strategic Communication & Thought Leadership',
-    summary:
-      'Clear, data-driven communication systems that align purpose, messaging and audience engagement.',
-    highlights: ['Message Architecture', 'Communication Design'],
-    deliverables: ['Message frameworks', 'Thought-leadership programs', 'Executive communication', 'Internal communication'],
+    icon: 'reputation-management',
+    title: 'Credibility.',
+    text: 'When respected voices speak about you, your story carries real weight.',
   },
   {
-    slug: 'experiential-pr-events',
-    title: 'Experiential PR & Brand Launches',
-    summary: 'Immersive experiences that connect audiences, spark conversation and elevate your presence.',
-    highlights: ['Event Storycraft', 'Audience Immersion'],
-    deliverables: ['Brand launch events', 'Press conferences', 'Experiential activations', 'Media meets and roundtables'],
+    icon: 'trust',
+    title: 'Trust.',
+    text: 'One consistent story on every platform builds belief, little by little.',
   },
   {
-    slug: 'digital-influence-pr',
-    title: 'Digital & Influence PR',
-    summary: 'We amplify your voice through digital ecosystems, creators and always-on engagement.',
-    highlights: ['Influence Strategy', 'Digital Reach'],
-    deliverables: ['Influencer partnerships', 'Social media PR', 'Online reputation management', 'Digital media outreach'],
+    icon: 'digital-communication',
+    title: 'Search presence.',
+    text: 'Coverage on established sites shapes what people see when they search your name.',
   },
   {
-    slug: 'crisis-communication',
-    title: 'Crisis Communication & Risk Mitigation',
-    summary:
-      'Fast, precise guidance that protects reputation, stabilizes narratives and restores confidence.',
-    highlights: ['Rapid Response', 'Narrative Control'],
-    deliverables: ['Crisis readiness plans', 'Rapid response desk', 'Spokesperson briefing', 'Post-crisis recovery'],
+    icon: 'startups',
+    title: 'Opportunities.',
+    text: 'Being known and trusted opens doors to clients, partners, investors and good people.',
   },
   {
-    slug: 'content-storytelling',
-    title: 'Content & Narrative Development',
-    summary:
-      'Content systems that shape identity, build loyalty and strengthen messaging across channels.',
-    highlights: ['Story Architecture', 'Multi-Channel Content'],
-    deliverables: ['Press releases and articles', 'Brand storytelling', 'Case studies and reports', 'Video and social content'],
+    icon: 'recall',
+    title: 'Recall.',
+    text: 'A clear story makes you the name people remember and recommend.',
   },
 ];
 
-export const FAQS = [
-  { question: 'How quickly can we start?', answer: 'Most engagements begin within a week of the discovery call.' },
+// Article teasers. They are all shown as "Coming soon".
+export const ARTICLES = [
   {
-    question: 'How do you measure results?',
-    answer: 'We report on coverage, reach, sentiment and share of voice against goals agreed up front.',
+    category: 'Reputation management',
+    title: 'Publicity is an event. Reputation is an asset.',
+    cover: {
+      background: '#1b1b1b',
+      gradient:
+        'linear-gradient(116deg, transparent 53%, rgba(237,23,52,0.18) 53.4%, rgba(80,70,70,0.25) 61%, rgba(60,58,58,0.18) 100%)',
+      beam: { left: '65%', rotate: '26deg' },
+    },
+  },
+  {
+    category: 'Media trends',
+    title: 'Earned, paid and owned. A plain guide to media coverage.',
+    cover: {
+      background: '#111111',
+      gradient:
+        'linear-gradient(119deg, transparent 45%, rgba(237,23,52,0.18) 45.4%, rgba(80,70,70,0.25) 53%, rgba(60,58,58,0.18) 100%)',
+      beam: { left: '57%', rotate: '29deg' },
+    },
+  },
+  {
+    category: 'Brand communication',
+    title: 'What makes an award entry worth reading',
+    cover: {
+      background: '#1b1b1b',
+      gradient:
+        'linear-gradient(127deg, transparent 42%, rgba(237,23,52,0.18) 42.4%, rgba(80,70,70,0.25) 50%, rgba(60,58,58,0.18) 100%)',
+      beam: { left: '54%', rotate: '37deg' },
+    },
   },
 ];
 
-// Photo credits: see README.
-export const REEL_CARDS = [
-  { title: 'ON AIR 24/7', tag: 'ALWAYS ON', image: onAir },
-  { title: 'BREAKING STORY', tag: 'NEWS', image: breakingStory },
-  { title: 'PRESS KIT', tag: 'MEDIA', image: pressKit },
-  { title: 'BRAND LAUNCH', tag: 'LAUNCH', image: brandLaunch },
-  { title: 'TRUSTED VOICES', tag: 'TRUST', image: trustedVoices },
-  { title: 'GO LIVE', tag: 'LIVE', image: goLive },
-];
-
-// Sample figures: replace with the agency's real numbers.
-export const STATS = [
-  { value: 15, label: 'Years of PR practice' },
-  { value: 50, label: 'Professionals' },
-  { value: 400, label: 'Clients served' },
-  { value: 24, label: 'Hours, every day' },
-];
-
-export const VALUES = [
-  { title: 'Brand', text: 'We shape powerful narratives rooted in clarity, positioning and purpose.' },
+// Chapters of the animated film in the hero.
+export const FILM_CHAPTERS = [
   {
-    title: 'Trust',
-    text: 'We build credibility through transparent communication and long-term stakeholder alignment.',
+    name: 'Unknown',
+    seconds: 6,
+    text: 'Maya is brilliant at what she does. Search her name, and nothing comes up.',
   },
-  { title: 'Impact', text: 'We focus on measurable outcomes: visibility, influence and reputation strength.' },
-];
-
-export const PROCESS_TABS = [
+  { name: 'Story', seconds: 6, text: 'PR finds the story only she can tell, and why it matters.' },
   {
-    title: 'Discovery',
-    text: 'We learn your business, audience and landscape.',
-    points: ['Stakeholder and media audit', 'Competitor and sentiment scan', 'Goal and KPI alignment'],
+    name: 'Audience',
+    seconds: 6,
+    text: 'Marketing finds the people who need to hear it, and where they already are.',
+  },
+  { name: 'Attention', seconds: 6, text: 'Her story shows up where they look. People start to notice.' },
+  {
+    name: 'Credibility',
+    seconds: 6,
+    text: 'When others tell her story, it carries weight. That credibility is earned.',
   },
   {
-    title: 'Strategy',
-    text: 'We turn insight into a clear plan.',
-    points: ['Positioning and key messages', 'Channel and media roadmap', 'Calendar and budget'],
+    name: 'Trust',
+    seconds: 6,
+    text: 'One clear message, everywhere, every time. Attention turns into trust.',
   },
+  { name: 'Growth', seconds: 6, text: 'Trust opens doors: enquiries, partnerships, invitations to speak.' },
   {
-    title: 'Execution',
-    text: 'Our team delivers across every touchpoint.',
-    points: ['Press, content and events', 'Spokesperson preparation', 'Real-time media monitoring'],
-  },
-  {
-    title: 'Evaluation',
-    text: 'We measure what moved and refine.',
-    points: ['Coverage and reach reports', 'Sentiment and share of voice', 'Quarterly strategy reviews'],
+    name: 'Reputation',
+    seconds: 8,
+    text: 'Search her name now, and a story people trust comes up. That is reputation.',
   },
 ];
 
-export const STEPS = [
-  { title: 'Understand', text: 'Insight before ideas.' },
-  { title: 'Strategize', text: 'Clear goals and messaging.' },
-  { title: 'Execute', text: 'Creative, timely delivery.' },
-  { title: 'Measure', text: 'Reputation gain, quantified.' },
-];
-
-export const EDGE_POINTS = [
-  'We manage perception, not just communication',
-  'National reach with regional intelligence',
-  'Relationship-first philosophy',
-  'Data-driven strategy with creative execution',
-  'Ethical, transparent, consistent delivery',
-];
-
-// Sample testimonials: replace with real client quotes.
-export const TESTIMONIALS = [
+// The three cards in the About section.
+export const PRINCIPLES = [
   {
-    quote: '“Forge 24 made our launch feel effortless. The coverage spoke for itself.”',
-    source: 'Sample testimonial · Marketing Head, Healthcare brand',
+    icon: 'visibility',
+    title: 'We solve',
+    text: 'The gap between who you really are and what people think about you.',
   },
   {
-    quote: '“Responsive, strategic and always a step ahead of the news cycle.”',
-    source: 'Sample testimonial · Director, Education group',
+    icon: 'brand-storytelling',
+    title: 'We build',
+    text: 'Clear stories, honest coverage and trust that lasts.',
   },
   {
-    quote: '“Our reputation stayed steady through a difficult quarter. That’s the Forge difference.”',
-    source: 'Sample testimonial · CEO, Manufacturing company',
+    icon: 'founders',
+    title: 'We serve',
+    text: 'Anyone whose name matters, from first-time founders to large institutions.',
   },
 ];
 
-export const INSIGHTS = [
+// The four cards in the What Is PR section.
+export const PR_BASICS = [
   {
-    title: 'Press & Media Outreach',
-    text: 'Targeted pitching, press releases and media kits that get noticed.',
+    icon: 'brand-storytelling',
+    title: 'It starts with a story.',
+    text: 'Every person and every business has one. PR finds the part that matters to others and tells it clearly.',
   },
   {
-    title: 'Editorial Partnerships',
-    text: 'Bylines, interviews and features that position your leaders as voices of authority.',
+    icon: 'public-relations',
+    title: 'It is told by others.',
+    text: 'When journalists, experts and customers speak about you, people listen, and they remember.',
   },
-  { title: 'Media Monitoring', text: 'Real-time tracking of coverage, sentiment and share of voice.' },
+  {
+    icon: 'recall',
+    title: 'It builds over time.',
+    text: 'Every story adds to the last one. Steady communication turns attention into lasting trust.',
+  },
+  {
+    icon: 'reputation-management',
+    title: 'It keeps you steady.',
+    text: 'A strong reputation helps you stay credible and calm when things get difficult.',
+  },
 ];

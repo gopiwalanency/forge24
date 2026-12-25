@@ -1,49 +1,59 @@
-import { useState } from 'react';
-import Reveal from '../components/Reveal.jsx';
+import ContactSlot from '../components/ContactSlot.jsx';
+import EnquiryForm from '../components/EnquiryForm.jsx';
 import Section from '../components/Section.jsx';
-import { SERVICES } from '../data/content.js';
+import SectionHeading from '../components/SectionHeading.jsx';
 
-export default function Contact({ visible }) {
-  const [sent, setSent] = useState(false);
-
-  // TODO: the form is not connected to anything yet. It only shows the
-  // thank-you message; the enquiry is not emailed or saved.
-  const onSubmit = (event) => {
-    event.preventDefault();
-    event.currentTarget.reset();
-    setSent(true);
-  };
-
+function ContactCell({ title, ...slot }) {
   return (
-    <Section id="contact" visible={visible}>
-      <Reveal className="wrap">
-        <div className="eyebrow">Need an appointment?</div>
-        <h2>Let’s start the conversation</h2>
-        <p className="lead">Tell us about your brand and we’ll get back within one business day.</p>
-        <form onSubmit={onSubmit}>
-          <div className="row">
-            <input required placeholder="Your name" aria-label="Name" />
-            <input required type="email" placeholder="Email" aria-label="Email" />
-          </div>
-          <div className="row">
-            <input placeholder="Phone" aria-label="Phone" />
-            <input placeholder="Company" aria-label="Company" />
-          </div>
-          <select aria-label="Service">
-            <option value="">Select a service</option>
-            {SERVICES.map((service) => (
-              <option key={service.slug}>{service.title}</option>
-            ))}
-          </select>
-          <textarea rows="4" required placeholder="How can we help?" aria-label="Message" />
-          <button className="btn" type="submit">
-            Send message
-          </button>
-          <div id="ok" role="status" style={sent ? { display: 'block' } : undefined}>
-            Thank you! We’ll be in touch shortly.
-          </div>
-        </form>
-      </Reveal>
+    <div className="cell text-center" data-slot-host>
+      <h3 className="text-sm text-ash">{title}</h3>
+      <div className="mt-3">
+        <ContactSlot {...slot} />
+      </div>
+    </div>
+  );
+}
+
+export default function Contact({ titleAs, enquiry, onEnquiryChange }) {
+  return (
+    <Section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="relative isolate overflow-hidden text-bone"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_50%_0%,rgba(237,23,52,0.14),transparent_70%)]"
+      />
+      <div className="shell">
+        <SectionHeading
+          id="contact-title"
+          as={titleAs}
+          eyebrow="Looking for PR & communications?"
+          title="Tell us your story."
+          accent="Let's build it."
+        >
+          Tell us about yourself and what you want to achieve. We will come back with a tailored plan and
+          everything you need to know about working with us.
+        </SectionHeading>
+        <div className="mx-auto mt-14 max-w-3xl" data-reveal>
+          <EnquiryForm values={enquiry} onChange={onEnquiryChange} />
+        </div>
+        <div className="grid-cells mx-auto mt-14 max-w-4xl md:grid-cols-3" data-reveal data-slot-row>
+          <ContactCell
+            title="Email"
+            kind="email"
+            linkClass="link-underline break-all text-lg font-semibold text-white"
+          />
+          <ContactCell title="WhatsApp" kind="whatsapp-button" />
+          <ContactCell
+            title="Follow"
+            kind="socials"
+            className="flex flex-wrap justify-center gap-x-6 gap-y-2"
+            linkClass="link-underline text-white"
+          />
+        </div>
+      </div>
     </Section>
   );
 }

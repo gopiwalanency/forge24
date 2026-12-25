@@ -1,6 +1,6 @@
 # Forge 24
 
-Website for Forge 24, a PR and brand communication agency. Built with React and Vite.
+Website for FORGE24, a PR and strategic communications agency. Built with React and Vite, with GSAP and Lenis for the animations and smooth scrolling.
 
 ## Run locally
 Needs Node.js 20.19 or newer.
@@ -14,21 +14,27 @@ npm run dev
 `npm run build` writes the finished site to `dist/`. `npm run preview` serves that build locally.
 
 ## Deploy
-Vercel builds and deploys it using `vercel.json`. For any other host, upload the contents of `dist/`.
+Vercel builds and deploys it using `vercel.json`. For any other host, upload the contents of `dist/` to the domain root and serve `index.html` for every unknown path, so addresses such as `/about` work.
+
+## Before launch
+Fill in `src/config.js`:
+- **Form delivery** (`form.endpoint`): until it is set, the enquiry form tells visitors that their message was not sent.
+- **Email, WhatsApp and social links**: anything left empty is hidden on the site.
+
+## Pages
+`/`, `/about`, `/services`, `/services/<name>`, `/media`, `/industries`, `/insights`, `/contact` and `/privacy`. They are listed in `src/App.jsx`. The home page reuses the same sections as the pages, so one edit updates both.
 
 ## Edit
-- Text, services, figures and testimonials: `src/data/content.js`
-- Page sections: `src/sections/`
-- Header, footer and intro animation: `src/components/`
-- Styles and colours: `src/styles.css`
+- Services and their pages: `src/data/services.js`
+- Industries and sectors: `src/data/industries.js`
+- Media logos: `src/data/media.js`
+- Film captions, text cards and article teasers: `src/data/content.js`
+- Privacy notice: `src/data/privacy.js`
+- Other headings and text: `src/sections/` and `src/pages/`
+- Header, menu, footer and form: `src/components/`
+- Illustrations: `src/art/`
 
-The figures, testimonials and footer contact details are placeholders. The contact form is not connected to an inbox yet: it shows a thank-you message but does not send anything.
+`src/styles.css` is ready-made CSS compiled from Tailwind, and Tailwind itself is not installed. A new Tailwind class has no effect unless it is already in that file, so add plain CSS there instead.
 
-## Photo credits
-Card images in `src/assets/cards/` (via Openverse):
-- On Air: "Music Radio Creative" on Flickr, CC BY – https://www.flickr.com/photos/74811153@N07/12476675213
-- Breaking Story: "NS Newsflash" on Flickr, CC BY – https://www.flickr.com/photos/62693815@N03/6277337422
-- Press Kit: "NASA Goddard Photo and Video" on Flickr, CC BY – https://www.flickr.com/photos/24662369@N07/3726613993
-- Brand Launch: "kalleboo" on Flickr, CC BY – https://www.flickr.com/photos/82365211@N00/9397927811
-- Trusted Voices: "ccnull.de Bilddatenbank" on Flickr, CC BY – https://www.flickr.com/photos/115225894@N07/54003425558
-- Go Live: "Knelstrom" on Flickr, CC0 – https://www.flickr.com/photos/143549214@N07/36098250004
+## Images
+Service page photos load from Unsplash and are credited on each page. Media logos are trademarks of their owners.
