@@ -12,13 +12,6 @@ export const CONFIG = {
 
   // Full profile URLs. Leave empty to hide.
   socials: { LinkedIn: '', Instagram: '', X: '', YouTube: '' },
-
-  // Enquiry form delivery. The site posts to a form service. Either:
-  //   Formspree: endpoint 'https://formspree.io/f/XXXXXXX', accessKey ''
-  //   Web3Forms: endpoint 'https://api.web3forms.com/submit', accessKey 'your-access-key'
-  // Until an endpoint is set, the form tells visitors it can't send yet. It
-  // never shows a false "sent" message.
-  form: { endpoint: '', accessKey: '' },
 };
 
 const waNumber = CONFIG.whatsapp.replace(/\D/g, '');

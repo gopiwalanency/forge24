@@ -1,4 +1,4 @@
-// Privacy notice, shown at #privacy.
+// Privacy notice, shown at /privacy.
 export const PRIVACY_UPDATED = 'December 2026';
 
 export const PRIVACY = [
@@ -16,7 +16,7 @@ export const PRIVACY = [
   },
   {
     title: 'Who else handles it.',
-    text: "Enquiries are delivered to us through a third-party form service. If you message us on WhatsApp, WhatsApp's own privacy terms also apply. These providers handle your data only to deliver your message to us.",
+    text: "Enquiries are delivered to us by email, through our website host (Vercel) and Google Gmail. If you message us on WhatsApp, WhatsApp's own privacy terms also apply. These providers handle your data only to deliver your message to us.",
   },
   {
     title: 'How long we keep it.',

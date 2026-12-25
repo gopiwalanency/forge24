@@ -1,49 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import { CONFIG, WHATSAPP_URL } from '../config.js';
 import { SERVICES } from '../data/services.js';
-import { EMPTY_ENQUIRY } from '../lib/enquiry.js';
+import { EMPTY_ENQUIRY, MAX_LENGTH, trimEnquiry, validateEnquiry } from '../lib/enquiry.js';
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE = /^[+()\-\s\d]{7,20}$/;
 const FIELD_ORDER = ['name', 'email', 'phone', 'service', 'message', 'consent'];
+const FAILURES = {
+  'not-set-up':
+    "Online enquiries aren't set up yet, so your message wasn't sent. Please contact us directly.",
+  default: "Your enquiry couldn't be delivered. Please try again, or contact us directly.",
+};
 
-function validate(values) {
-  const errors = {};
-  if (values.name.length < 2) errors.name = 'Enter your full name.';
-  if (!EMAIL.test(values.email)) errors.email = 'Enter a valid email address, like name@company.com.';
-  if (!PHONE.test(values.phone) || values.phone.replace(/\D/g, '').length < 7) {
-    errors.phone = 'Enter a phone number with country code, like +91 98xxxxxxxx.';
-  }
-  if (!values.service) errors.service = 'Choose what you would like help with.';
-  if (values.message.length < 20) errors.message = 'Tell us a little more: at least 20 characters.';
-  if (!values.consent) errors.consent = 'Please tick the box so we can use your details to reply.';
-  return errors;
-}
-
+// Calls the email function (api/send-enquiry.js). Returns '' when the email was sent.
 async function sendEnquiry(values) {
-  const { endpoint, accessKey } = CONFIG.form;
-  const subject = `New enquiry: ${values.service} (${values.name})`;
-  const response = await fetch(endpoint, {
+  const response = await fetch('/api/send-enquiry', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({
-      name: values.name,
-      email: values.email,
-      phone: values.phone,
-      company: values.company || 'Not given',
-      interest: values.service,
-      consent: 'Given on the website form',
-      message: values.message,
-      subject,
-      _subject: subject,
-      _replyto: values.email,
-      replyto: values.email,
-      from_name: 'FORGE24 Website',
-      ...(accessKey && { access_key: accessKey }),
-    }),
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(values),
   });
   const data = await response.json().catch(() => ({}));
-  return response.ok && data.success !== false && data.ok !== false;
+  if (response.ok && data.ok) return '';
+  return FAILURES[data.error] ?? FAILURES.default;
 }
 
 function FieldError({ id, children }) {
@@ -115,19 +91,19 @@ export default function EnquiryForm({ values, onChange }) {
 
   useEffect(() => {
     startedAt.current = Date.now();
+  }, []);
+
+  useEffect(() => {
     if (refocus.current && status === 'idle') form.current.elements.name.focus();
     if (status !== 'sending') refocus.current = status === 'sent';
   }, [status]);
-
-  const trimmed = (next) =>
-    Object.fromEntries(Object.entries(next).map(([k, v]) => [k, typeof v === 'string' ? v.trim() : v]));
 
   const change = (event) => {
     const { name, type, checked, value } = event.target;
     const nextValue = type === 'checkbox' ? checked : value;
     const next = { ...values, [name]: nextValue };
     onChange(next);
-    if (errors[name]) setErrors(validate(trimmed(next)));
+    if (errors[name]) setErrors(validateEnquiry(trimEnquiry(next)));
   };
 
   const submit = async (event) => {
@@ -135,8 +111,8 @@ export default function EnquiryForm({ values, onChange }) {
     if (status === 'sending') return;
     setFailure('');
     const { elements } = event.currentTarget;
-    const entry = trimmed(values);
-    const found = validate(entry);
+    const entry = trimEnquiry(values);
+    const found = validateEnquiry(entry);
     setErrors(found);
     const firstError = FIELD_ORDER.find((name) => found[name]);
     if (firstError) {
@@ -147,20 +123,15 @@ export default function EnquiryForm({ values, onChange }) {
       setFailure("This submission looked automated, so it wasn't sent. Wait a few seconds and try again.");
       return;
     }
-    if (!CONFIG.form.endpoint) {
-      setFailure(
-        "Online enquiries aren't set up yet, so your message wasn't sent. Please contact us directly.",
-      );
-      return;
-    }
     setStatus('sending');
     try {
-      if (await sendEnquiry(entry)) {
+      const problem = await sendEnquiry(entry);
+      if (!problem) {
         onChange(EMPTY_ENQUIRY);
         setStatus('sent');
         return;
       }
-      setFailure("Your enquiry couldn't be delivered. Please try again, or contact us directly.");
+      setFailure(problem);
     } catch {
       setFailure(
         "Your enquiry couldn't be sent because the connection failed. Check your connection and try again.",
@@ -183,6 +154,7 @@ export default function EnquiryForm({ values, onChange }) {
         id={name}
         name={name}
         type={type}
+        maxLength={MAX_LENGTH[name]}
         autoComplete={autoComplete}
         className="field"
         required={required}
@@ -243,6 +215,7 @@ export default function EnquiryForm({ values, onChange }) {
             name="message"
             required
             rows="4"
+            maxLength={MAX_LENGTH.message}
             placeholder="What's the story, who do you need to reach, and is there a deadline?"
             className="field placeholder:text-bone/30"
             value={values.message}
