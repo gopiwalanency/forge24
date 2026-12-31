@@ -176,7 +176,7 @@ export default function EnquiryForm({ values, onChange }) {
         {input(
           'company',
           <>
-            Company / Brand <span className="text-bone/40">(optional)</span>
+            Company or brand <span className="text-bone/40">(optional)</span>
           </>,
           'text',
           'organization',
@@ -208,7 +208,7 @@ export default function EnquiryForm({ values, onChange }) {
         </div>
         <div className="md:col-span-2">
           <label htmlFor="message" className="block text-sm text-ash">
-            Brief description of requirements
+            Brief description of your requirements
           </label>
           <textarea
             id="message"

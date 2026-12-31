@@ -20,10 +20,18 @@ export default function useFilm(chapters) {
     let starts;
     let total;
 
+    const sets = [...svg.current.querySelectorAll('.fm-set')];
+    let shownChapter = -1;
+
     const sync = (time) => {
       let index = starts.findLastIndex((start) => time >= start);
       if (index < 0) index = 0;
-      setChapter(index);
+      if (index !== shownChapter) {
+        shownChapter = index;
+        setChapter(index);
+        // Only the open chapter and the one it leaves behind keep moving.
+        sets.forEach((set, i) => set.classList.toggle('fm-idle', i !== index && i !== index - 1));
+      }
       setEnded(index === chapters.length - 1 && time > starts[index] + 4.7);
       fills.current.forEach((fill, i) => {
         let progress = i < index ? 1 : 0;

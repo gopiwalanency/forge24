@@ -1,10 +1,12 @@
 // Site settings. Anything left empty is hidden on the site, so nothing
 // unconfirmed is ever published as fact.
 export const CONFIG = {
-  // Contact email. The capability profile has two spellings:
-  //   forge24.media@gmail.com (cover) and forge.24media@gmail.com (contact page).
-  // Confirm which is correct, then put it here.
-  email: '',
+  // Public contact email, shown in the menu, contact section, form messages and footer.
+  email: 'forge24.media@gmail.com',
+
+  // Office address, one entry per line in the footer. \u00a0 is a space that never breaks.
+  address: ['A-1,\u00a0145, Rajlaxmi\u00a0Society,', 'Old\u00a0Padra\u00a0Road,', 'Vadodara, Gujarat'],
+  addressUrl: 'https://www.google.com/maps/search/?api=1&query=Rajlaxmi+Society+Old+Padra+Road+Vadodara',
 
   // WhatsApp number with country code, digits only, e.g. '919800000000'.
   whatsapp: '',

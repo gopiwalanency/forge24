@@ -32,7 +32,7 @@ const SECTION_PAGES = {
     name: 'About',
     sections: (
       <>
-        <About titleAs="h1" />
+        <About statement />
         <WhatIsPr />
         <WhyPr />
         {planBand}
@@ -49,7 +49,7 @@ const SECTION_PAGES = {
     ),
   },
   '/media': {
-    name: 'Media',
+    name: 'Outreach',
     sections: (
       <>
         <MediaNetwork titleAs="h1" />
@@ -102,6 +102,8 @@ export default function App() {
 
   useEffect(() => {
     window.addEventListener('load', refreshScroll);
+    // Text changes size when the fonts arrive, so the scenes are measured again.
+    document.fonts.ready.then(refreshScroll);
     return () => window.removeEventListener('load', refreshScroll);
   }, []);
 

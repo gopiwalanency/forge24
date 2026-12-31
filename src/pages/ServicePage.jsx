@@ -1,5 +1,4 @@
-import { useRef, useState } from 'react';
-import { SERVICE_ART } from '../art/services/index.js';
+import { useRef } from 'react';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import Button from '../components/Button.jsx';
 import Icon from '../components/Icon.jsx';
@@ -7,37 +6,28 @@ import PlanBand from '../components/PlanBand.jsx';
 import { SERVICES } from '../data/services.js';
 import usePageMotion from '../hooks/usePageMotion.js';
 
-// The illustration sits underneath and shows if the photo cannot load.
-function Artwork({ service }) {
-  const [failed, setFailed] = useState(false);
-  const { photo } = service;
-  const Art = SERVICE_ART[service.path];
+function Photo({ service }) {
+  const { src, alt, credit } = service.photo;
   return (
-    <figure className={`sv-art brand-dark scn-bg${failed || !photo ? ' no-photo' : ''}`}>
-      <Art />
-      {photo && (
-        <span className="sv-photo">
-          <img
-            src={photo.src}
-            alt={photo.alt}
-            loading="eager"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onError={() => setFailed(true)}
-          />
-        </span>
-      )}
+    <figure className="sv-art brand-dark scn-bg">
+      <span className="sv-photo">
+        <img src={src} alt={alt} width="800" height="640" decoding="async" />
+      </span>
       <span className="sv-art-ic">
         <Icon name={service.icon} className="h-6 w-6" />
       </span>
-      {photo && (
-        <figcaption className="sv-credit">
-          Illustrative photo ·{' '}
-          <a href={photo.credit} target="_blank" rel="noopener">
-            Unsplash
-          </a>
-        </figcaption>
-      )}
+      <figcaption className="sv-credit">
+        {credit ? (
+          <>
+            Illustrative photo ·{' '}
+            <a href={credit} target="_blank" rel="noopener">
+              Unsplash
+            </a>
+          </>
+        ) : (
+          'Illustrative image'
+        )}
+      </figcaption>
     </figure>
   );
 }
@@ -72,7 +62,7 @@ export default function ServicePage({ service, onEnquire }) {
             </div>
           </div>
           <div className="lg:col-span-5" data-hero-in style={{ '--d': '.15s' }}>
-            <Artwork service={service} />
+            <Photo service={service} />
           </div>
         </div>
       </section>
@@ -110,7 +100,7 @@ export default function ServicePage({ service, onEnquire }) {
               Explore other <span className="accent">services.</span>
             </h2>
             <p className="mt-3 max-w-xl text-bone/70">
-              Most reputations are built with more than one. Here is how the rest fit together.
+              Most reputations are built with more than one service. Here is how the rest fit together.
             </p>
           </div>
           <ul className="sv-others mt-8" data-reveal>

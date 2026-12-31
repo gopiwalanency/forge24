@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import Section from '../components/Section.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import { MEDIA_ROWS } from '../data/media.js';
@@ -25,11 +25,23 @@ function LogoCard({ logo, copy }) {
   );
 }
 
-// Two moving rows of logos. On touch screens, hold a finger down to pause them.
+// Four copies of each row, so no gap can appear on very wide screens.
+const COPIES = [0, 1, 2, 3];
+
+// Two moving rows of logos. They rest while nobody can see them. On touch screens, hold a finger down to pause them.
 function LogoRails() {
   const [paused, setPaused] = useState(false);
+  const band = useRef(null);
   const timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => band.current.classList.toggle('f24-off', !entry.isIntersecting),
+      { rootMargin: '150px 0px' },
+    );
+    observer.observe(band.current);
+    return () => observer.disconnect();
+  }, []);
 
   const pause = () => {
     clearTimeout(timer.current);
@@ -42,6 +54,7 @@ function LogoRails() {
 
   return (
     <div
+      ref={band}
       className="logo-band marquee-wrap mt-12"
       role="region"
       aria-label="Publications we approach"
@@ -57,11 +70,12 @@ function LogoRails() {
             data-reverse={row.reverse}
             style={{ '--marquee-speed': row.speed }}
           >
-            {row.logos.map((logo) => (
-              <LogoCard key={logo.name} logo={logo} />
-            ))}
-            {row.logos.map((logo) => (
-              <LogoCard key={`${logo.name}-copy`} logo={logo} copy />
+            {COPIES.map((copy) => (
+              <Fragment key={copy}>
+                {row.logos.map((logo) => (
+                  <LogoCard key={logo.name} logo={logo} copy={copy > 0} />
+                ))}
+              </Fragment>
             ))}
           </ul>
         </div>
@@ -77,7 +91,7 @@ export default function MediaNetwork({ titleAs }) {
         <SectionHeading
           id="media-title"
           as={titleAs}
-          eyebrow="Where we pitch"
+          eyebrow="Outreach"
           title="Your story deserves the"
           accent="right platform."
         >
@@ -91,7 +105,7 @@ export default function MediaNetwork({ titleAs }) {
           Logos show the kinds of platforms we approach on your behalf and are trademarks of their respective
           owners. These publications are not partners of FORGE24 and do not endorse us. Earned coverage
           depends on each publication's own editorial decision and is never guaranteed. Where a client chooses
-          a sponsored placement, we say so upfront and it is published under the publication's own
+          a sponsored placement, we say so up front, and it is published under the publication's own
           paid-content label.
         </p>
       </div>

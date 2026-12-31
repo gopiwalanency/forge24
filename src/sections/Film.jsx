@@ -11,20 +11,14 @@ function Player() {
   const narrow = useMediaQuery('(max-width: 40rem)');
 
   return (
-    <figure
-      className="film fh-film"
-      data-film
-      data-playing={film.playing}
-      data-hero-in
-      style={{ '--d': '.24s' }}
-    >
+    <figure className="film fh-film" data-film data-playing={film.playing} style={{ '--d': '.24s' }}>
       <div ref={film.stage} className="fm-stage brand-dark scn-bg">
         <FilmScene ref={film.svg} viewBox={narrow ? '196 40 1344 840' : '0 0 1600 900'} />
         <div className="fm-end" hidden={!film.ended}>
           <p className="fm-end-t">Ready to be found?</p>
           <div className="fm-end-b">
             <Button href="/contact" arrow>
-              Send an enquiry
+              Schedule a call
             </Button>
             <button type="button" className="btn btn-ghost text-white" onClick={film.replay}>
               <span>Watch again</span>
@@ -95,14 +89,14 @@ export default function Film() {
     <section
       id="how-pr-works"
       aria-labelledby="film-title"
-      className="film-sec film-hero relative isolate overflow-hidden bg-ink"
+      className="film-sec film-hero brand-dark relative isolate overflow-hidden bg-ink"
     >
       <div className="fh-bg" aria-hidden="true">
         <span className="fh-glow" />
       </div>
       <div className="shell relative">
         <div className="fh-head">
-          <div data-hero-in>
+          <div>
             <p className="eyebrow">PR &amp; strategic communications</p>
             <h1 id="film-title" className="display fh-title mt-3 text-white">
               <span className="sr-only">
@@ -121,7 +115,7 @@ export default function Film() {
               </span>
             </h1>
           </div>
-          <div className="fh-side" data-hero-in style={{ '--d': '.12s' }}>
+          <div className="fh-side" style={{ '--d': '.12s' }}>
             <p className="text-[1.0625rem] leading-relaxed text-bone/75">
               Every great reputation starts with a story. See how one becomes trust, in under a minute.
             </p>
@@ -136,7 +130,7 @@ export default function Film() {
           </div>
         </div>
         <Player />
-        <p className="fm-note text-center" data-hero-in style={{ '--d': '.36s' }}>
+        <p className="fm-note text-center" style={{ '--d': '.36s' }}>
           An illustrated story, not a real client. Media coverage always depends on each publication's own
           editorial decisions.
         </p>

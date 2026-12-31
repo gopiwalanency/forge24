@@ -192,7 +192,6 @@ export default function SiteMenu({ path, open, onClose, toggleRef }) {
           data-menu-fade
           className="flex flex-col justify-end gap-8 border-t border-white/10 pt-8 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
         >
-          <p className="editorial text-3xl text-white">Built for the Bold.</p>
           <div className="space-y-3 text-sm" data-slot-row>
             <p className="text-ash">Start a conversation</p>
             <div data-slot-host>

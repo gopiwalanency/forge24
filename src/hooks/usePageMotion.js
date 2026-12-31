@@ -4,6 +4,8 @@ import { gsap, reducedMotion, ScrollTrigger, SplitText } from '../lib/motion.js'
 // Scroll animations shared by every page. Elements opt in with an attribute:
 //   data-reveal           fades and slides in
 //   data-reveal-heading   slides in line by line
+//   .f24-hl               a marked word: its red is drawn when it comes into view
+// Everything plays once and then stays, so fast scrolling never meets an empty section.
 // Illustrations (.scn) only play while they are on screen.
 export default function usePageMotion(scopeRef) {
   useLayoutEffect(() => {
@@ -17,23 +19,39 @@ export default function usePageMotion(scopeRef) {
     find('.scn').forEach((scene) => observer.observe(scene));
     if (reducedMotion) return () => observer.disconnect();
 
+    const marks = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          marks.unobserve(entry.target);
+          entry.target.classList.remove('is-off');
+        }),
+      { rootMargin: '0px 0px -18% 0px' },
+    );
+    find('p:not(.f24-say) > .f24-hl').forEach((mark) => {
+      mark.classList.add('is-off');
+      marks.observe(mark);
+    });
+
     let active = true;
     const context = gsap.context(() => {});
 
     context.add(() => {
       const items = find('[data-reveal]');
-      const show = (batch) =>
-        gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.08, overwrite: true });
-      const hide = (y) => (batch) => gsap.to(batch, { autoAlpha: 0, y, duration: 0.4, overwrite: true });
       gsap.set(find('[data-reveal-heading]'), { autoAlpha: 0 });
       gsap.set(items, { autoAlpha: 0, y: 32 });
       ScrollTrigger.batch(items, {
-        start: 'top 92%',
-        end: 'bottom top',
-        onEnter: show,
-        onEnterBack: show,
-        onLeave: hide(-32),
-        onLeaveBack: hide(32),
+        start: 'top 96%',
+        once: true,
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.7,
+            ease: 'expo.out',
+            stagger: 0.06,
+            overwrite: true,
+          }),
       });
     });
 
@@ -53,12 +71,7 @@ export default function usePageMotion(scopeRef) {
                 duration: 1.1,
                 ease: 'expo.out',
                 stagger: 0.09,
-                scrollTrigger: {
-                  trigger: heading,
-                  start: 'top 90%',
-                  end: 'bottom top',
-                  toggleActions: 'play reverse play reverse',
-                },
+                scrollTrigger: { trigger: heading, start: 'top 90%', once: true },
               }),
           });
         });
@@ -68,6 +81,7 @@ export default function usePageMotion(scopeRef) {
     return () => {
       active = false;
       observer.disconnect();
+      marks.disconnect();
       context.revert();
     };
   }, [scopeRef]);

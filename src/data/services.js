@@ -1,4 +1,22 @@
-// The six service pages, in menu order. "title" is [plain part, highlighted part].
+import publicRelations from '../assets/services/public-relations.webp';
+import publicRelationsCard from '../assets/services/public-relations-card.webp';
+import brandStorytelling from '../assets/services/brand-storytelling.webp';
+import brandStorytellingCard from '../assets/services/brand-storytelling-card.webp';
+import digitalCommunication from '../assets/services/digital-communication.webp';
+import digitalCommunicationCard from '../assets/services/digital-communication-card.webp';
+import onScreenOnAir from '../assets/services/on-screen-on-air.webp';
+import onScreenOnAirCard from '../assets/services/on-screen-on-air-card.webp';
+import leadershipCommunication from '../assets/services/leadership-communication.webp';
+import leadershipCommunicationCard from '../assets/services/leadership-communication-card.webp';
+import speakingRecognition from '../assets/services/speaking-recognition.webp';
+import speakingRecognitionCard from '../assets/services/speaking-recognition-card.webp';
+import reputationManagement from '../assets/services/reputation-management.webp';
+import reputationManagementCard from '../assets/services/reputation-management-card.webp';
+import corporateCommunication from '../assets/services/corporate-communication.webp';
+import corporateCommunicationCard from '../assets/services/corporate-communication-card.webp';
+
+// The eight service pages, in menu order. "title" is [plain part, highlighted part].
+// "photo.credit" links to the photographer's page; leave it out when no credit is needed.
 export const SERVICES = [
   {
     path: '/services/public-relations',
@@ -7,24 +25,23 @@ export const SERVICES = [
     icon: 'public-relations',
     title: ['Public', 'Relations'],
     intro:
-      'How people see you shapes every decision they make about you. Clear, honest communication with the audiences that matter, planned as one connected programme.',
+      'How people see you shapes every decision they make about you. We plan clear, honest communication with the audiences that matter, as one connected programme.',
     photo: {
-      src: 'https://images.unsplash.com/photo-1559523275-98fb3c56faf6?w=1400&q=75&auto=format&fit=crop',
-      alt: 'Two people in a media interview at a table with microphones',
-      credit: 'https://unsplash.com/photos/L3OV19xVi8Q',
+      src: publicRelations,
+      card: publicRelationsCard,
+      alt: 'A business leader answering questions in a filmed media interview',
     },
     how: {
       title: ['How public relations', 'works.'],
       paragraphs: [
-        'Public relations starts with understanding how you are seen today and how you want to be seen. From there, a clear story and a few key messages are shaped for the people who matter most: customers, partners, investors or your community.',
-        'The story is then shared consistently over time, through the channels those audiences already trust. Progress is reviewed honestly, and the approach is refined as you grow.',
-        "Typical work includes media relations, press releases, interviews and expert commentary, media training and crisis communication. If you choose a sponsored or paid placement, we tell you upfront and it is published with the publication's own paid-content label. Earned coverage is never guaranteed.",
+        'We learn how you are seen today, then shape a clear story for the people who matter most to you.',
+        'We share it through media relations, press releases and interviews. Earned coverage is never guaranteed, and paid placements are always labelled.',
       ],
       steps: [
-        { title: 'Listen', text: 'Goals, audiences and how you are seen today.' },
-        { title: 'Shape', text: 'The story and messages that set you apart.' },
-        { title: 'Communicate', text: 'Media relations, press releases and interviews.' },
-        { title: 'Review', text: 'Honest reporting and refinement.' },
+        { title: 'Listen', text: 'How you are seen today.' },
+        { title: 'Shape', text: 'The story only you can tell.' },
+        { title: 'Communicate', text: 'Press, media and interviews.' },
+        { title: 'Review', text: 'Honest, regular reports.' },
       ],
     },
   },
@@ -35,22 +52,22 @@ export const SERVICES = [
     icon: 'brand-storytelling',
     title: ['Brand', 'Storytelling'],
     intro:
-      'Every business has a story worth telling. The right one is remembered. The human, practical and surprising parts of your journey, shaped into one clear narrative.',
+      'Every business has a story worth telling. The right one is remembered. We shape the human, practical and surprising parts of your journey into one clear narrative.',
     photo: {
-      src: 'https://images.unsplash.com/photo-1758876019523-efcda041410c?w=1400&q=75&auto=format&fit=crop',
-      alt: 'A woman mapping a brand story on sticky notes',
-      credit: 'https://unsplash.com/photos/6D7Up2DKipU',
+      src: brandStorytelling,
+      card: brandStorytellingCard,
+      alt: 'A woman writing her story in a notebook at a bright café table',
     },
     how: {
       title: ['How brand storytelling', 'works.'],
       paragraphs: [
-        'Brand storytelling begins with listening: to founders, teams and the moments that shaped the business. The most human and distinctive parts of that journey become one clear narrative.',
-        'That narrative is then written for each place it will appear, from your website and profiles to articles, so every touchpoint tells the same story.',
+        'We listen to your founders and teams, and find the moments that make your journey yours.',
+        'Then we turn them into one clear story and tell it the same way on your website, profiles and articles.',
       ],
       steps: [
-        { title: 'Discover', text: 'Conversations with founders and teams.' },
-        { title: 'Define', text: 'One core narrative, in plain words.' },
-        { title: 'Create', text: 'Profiles, articles and copy for each channel.' },
+        { title: 'Discover', text: 'Your journey and your team.' },
+        { title: 'Define', text: 'One story in plain words.' },
+        { title: 'Create', text: 'Copy for every channel.' },
         { title: 'Refresh', text: 'Kept current as you grow.' },
       ],
     },
@@ -62,23 +79,51 @@ export const SERVICES = [
     icon: 'digital-communication',
     title: ['Digital', 'Communication'],
     intro:
-      'Most people meet you online first. First impressions start there. One clear, consistent story across your website, social channels and online profiles.',
+      'Most people meet you online before anywhere else. We give you one clear, consistent story across your website, social channels and online profiles.',
     photo: {
-      src: 'https://images.unsplash.com/photo-1724754608903-79368ccef14a?w=1400&q=75&auto=format&fit=crop',
-      alt: 'A person holding a phone with social media open',
-      credit: 'https://unsplash.com/photos/U3aZtpM-Vfg',
+      src: digitalCommunication,
+      card: digitalCommunicationCard,
+      alt: 'Hands holding a phone filled with social and media apps',
     },
     how: {
       title: ['How digital communication', 'works.'],
       paragraphs: [
-        'Digital communication starts with a look at what people find when they search for you or visit your channels. Gaps and inconsistencies are identified first.',
-        'A simple plan follows: which channels matter, what to say on each and how often. Content is created in your voice, published on a steady rhythm and reviewed regularly.',
+        'We look at what people find when they search for you, and fix the gaps first.',
+        'Then we plan the right channels, create content in your voice and publish it on a steady schedule.',
       ],
       steps: [
-        { title: 'Audit', text: 'What people find when they look for you.' },
-        { title: 'Plan', text: 'Channels, themes and a realistic calendar.' },
-        { title: 'Publish', text: 'Content in your voice, on a steady rhythm.' },
-        { title: 'Review', text: 'Keep what works, adjust the rest.' },
+        { title: 'Audit', text: 'What people find today.' },
+        { title: 'Plan', text: 'Channels, themes and dates.' },
+        { title: 'Publish', text: 'Content in your own voice.' },
+        { title: 'Review', text: 'Keep what works.' },
+      ],
+    },
+  },
+  {
+    path: '/services/on-screen-on-air',
+    name: 'On-Screen & On-Air',
+    tagline: 'TV interviews, video and podcasts',
+    icon: 'on-screen-on-air',
+    title: ['On-Screen', '& On-Air'],
+    intro:
+      'People trust a face and a voice. We help you find the right shows, prepare for the conversation and sound like yourself once you are on.',
+    photo: {
+      src: onScreenOnAir,
+      card: onScreenOnAirCard,
+      alt: 'Microphones, headphones and a sound mixer set up for a podcast',
+      credit: 'https://unsplash.com/photos/_1J2AioiNC0',
+    },
+    how: {
+      title: ['How on-air coverage', 'works.'],
+      paragraphs: [
+        'We find the TV, radio, video and podcast shows your audience already follows, and pitch a topic that suits each one.',
+        'We prepare you for the questions and turn the best moments into short clips. Producers choose their guests, so a slot is never guaranteed, and paid slots are always made clear.',
+      ],
+      steps: [
+        { title: 'Match', text: 'Shows that suit you.' },
+        { title: 'Prepare', text: 'Key points and practice.' },
+        { title: 'Appear', text: 'TV, video and podcasts.' },
+        { title: 'Share', text: 'Clips for your channels.' },
       ],
     },
   },
@@ -89,24 +134,51 @@ export const SERVICES = [
     icon: 'leadership-communication',
     title: ['Leadership', 'Communication'],
     intro:
-      'People trust people. A clear voice makes a leader credible. Founders and leaders sharing their thinking with clarity, for their teams, partners and wider audience.',
+      'People trust people. A clear voice makes a leader credible. We help founders and leaders share their thinking clearly with their teams, partners and wider audience.',
     photo: {
-      src: 'https://images.unsplash.com/photo-1760420940953-3958ad9f6287?w=1400&q=75&auto=format&fit=crop',
-      alt: 'A speaker presenting on stage',
-      credit: 'https://unsplash.com/photos/jc-f1vKsDGw',
+      src: leadershipCommunication,
+      card: leadershipCommunicationCard,
+      alt: 'A leader speaking to an audience from behind a lectern',
     },
     how: {
       title: ['How leadership communication', 'works.'],
       paragraphs: [
-        'Leadership communication starts with the leader: their expertise, goals and comfort with visibility. A few themes they can speak on with real authority are agreed together.',
-        'Profiles, articles and talking points are then built around those themes, and the voice is refined over time so it stays authentic and credible.',
-        'Typical work includes bylined articles, speaking opportunities, LinkedIn thought leadership, award entries and media training. Award entries are judged on merit; we never sell a guaranteed win.',
+        'We find the few topics you can speak on with real authority.',
+        'Then we build articles, talks and media training around them, in a voice that stays yours.',
       ],
       steps: [
-        { title: 'Understand', text: 'Your expertise and your goals.' },
-        { title: 'Position', text: 'The topics you speak on with authority.' },
-        { title: 'Build', text: 'Articles, talks, award entries and bios.' },
-        { title: 'Grow', text: 'Reviewed as your voice develops.' },
+        { title: 'Understand', text: 'Your expertise and goals.' },
+        { title: 'Position', text: 'Topics you can own.' },
+        { title: 'Build', text: 'Articles, talks and bios.' },
+        { title: 'Grow', text: 'Reviewed as you develop.' },
+      ],
+    },
+  },
+  {
+    path: '/services/speaking-recognition',
+    name: 'Speaking & Recognition',
+    tagline: 'Events, stages and awards',
+    icon: 'speaking-recognition',
+    title: ['Speaking', '& Recognition'],
+    intro:
+      'A good stage puts you in front of the right people, and a fair award gives them one more reason to trust you. We help you find both and prepare for them.',
+    photo: {
+      src: speakingRecognition,
+      card: speakingRecognitionCard,
+      alt: 'A long row of silver trophies on a table before a ceremony',
+      credit: 'https://unsplash.com/photos/qk8R17BT5FY',
+    },
+    how: {
+      title: ['How speaking and recognition', 'work.'],
+      paragraphs: [
+        'We shortlist the events, panels and awards that are respected in your field and worth your time.',
+        'Then we write your proposals and entries from facts you can prove. Juries decide, so we never promise a win, and any fee is made clear first.',
+      ],
+      steps: [
+        { title: 'Shortlist', text: 'Events and awards that fit.' },
+        { title: 'Apply', text: 'Entries built on proof.' },
+        { title: 'Prepare', text: 'The talk and the media.' },
+        { title: 'Follow up', text: 'News and new contacts.' },
       ],
     },
   },
@@ -117,19 +189,23 @@ export const SERVICES = [
     icon: 'reputation-management',
     title: ['Reputation', 'Management'],
     intro:
-      'When people look you up, what they find shapes what they think. Understanding how you are seen, responding openly and building a steady record of accurate information.',
-    photo: null,
+      'When people look you up, what they find shapes what they think. We help you understand how you are seen, respond openly and build a steady record of accurate information.',
+    photo: {
+      src: reputationManagement,
+      card: reputationManagementCard,
+      alt: 'Hands on a laptop beside a five-star review bubble',
+    },
     how: {
       title: ['How reputation management', 'works.'],
       paragraphs: [
-        'Reputation management begins with an honest picture of what people see today, across search, news, reviews and social conversation.',
-        'Feedback is answered openly and factual errors are corrected through proper channels. Over time, a steady record of genuine, accurate information is built and monitored, so new issues are spotted early.',
+        'We start with an honest picture of what people see in search, news, reviews and social media.',
+        'We help you reply openly, correct errors through proper channels and build a steady record of accurate information.',
       ],
       steps: [
-        { title: 'Audit', text: 'What people see today, wherever they look.' },
-        { title: 'Respond', text: 'Honest replies and factual corrections.' },
-        { title: 'Build', text: 'A steady flow of genuine information.' },
-        { title: 'Monitor', text: 'Watch, report and act early.' },
+        { title: 'Audit', text: 'What people see today.' },
+        { title: 'Respond', text: 'Honest, factual replies.' },
+        { title: 'Build', text: 'Accurate, genuine content.' },
+        { title: 'Monitor', text: 'Spot issues early.' },
       ],
     },
   },
@@ -140,24 +216,23 @@ export const SERVICES = [
     icon: 'corporate-communication',
     title: ['Corporate', 'Communication'],
     intro:
-      'How an organisation speaks shapes how much people trust it. Clear, consistent communication with employees, partners and the public, so everyone hears the same story.',
+      'How an organisation speaks shapes how much people trust it. We keep communication with employees, partners and the public clear and consistent, so everyone hears the same story.',
     photo: {
-      src: 'https://images.unsplash.com/photo-1551911560-6fc5cc46e990?w=1400&q=75&auto=format&fit=crop',
-      alt: 'A business leader presenting to colleagues in an office',
-      credit: 'https://unsplash.com/photos/0XFemDSL7uc',
+      src: corporateCommunication,
+      card: corporateCommunicationCard,
+      alt: 'A woman presenting to her team around a boardroom table',
     },
     how: {
       title: ['How corporate communication', 'works.'],
       paragraphs: [
-        'Corporate communication starts by agreeing what the organisation stands for and the few messages that matter most to its employees, partners and the public.',
-        'Those messages are then shared consistently across announcements, internal updates, the website and leadership communication, and reviewed as the organisation grows.',
-        'Typical work includes press releases and announcements, internal communication, stakeholder updates and crisis communication planning.',
+        'We agree on what your organisation stands for, and on the few messages that matter most to your people.',
+        'Then we keep every announcement, internal update and press release consistent, and help you plan for a crisis.',
       ],
       steps: [
-        { title: 'Align', text: 'What the organisation stands for.' },
-        { title: 'Define', text: 'A few clear, shared messages.' },
-        { title: 'Communicate', text: 'Announcements, releases and internal updates.' },
-        { title: 'Review', text: 'Refined as the organisation grows.' },
+        { title: 'Align', text: 'What you stand for.' },
+        { title: 'Define', text: 'A few shared messages.' },
+        { title: 'Communicate', text: 'News, releases and updates.' },
+        { title: 'Review', text: 'Refined as you grow.' },
       ],
     },
   },

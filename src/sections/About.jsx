@@ -1,69 +1,92 @@
-import { useLayoutEffect, useRef } from 'react';
-import CardGrid from '../components/CardGrid.jsx';
-import Section from '../components/Section.jsx';
-import { PRINCIPLES } from '../data/content.js';
-import { gsap, reducedMotion } from '../lib/motion.js';
+import { LOGO_GLYPHS } from '../data/logoGlyphs.js';
 
-const STATEMENT = ['Publicity', 'is', 'an', 'event.', 'Reputation', 'is', 'an', 'asset.'];
+const FIRST_LINE = (
+  <>
+    Every name <br />
+    has a <b className="f24-hl">story.</b>
+  </>
+);
+const SECOND_LINE = (
+  <>
+    We forge it <br />
+    into <b className="f24-hl">trust.</b>
+  </>
+);
 
-// The headline lights up word by word as it scrolls through the screen.
-function Headline({ as: Title = 'h2' }) {
-  const ref = useRef(null);
-
-  useLayoutEffect(() => {
-    if (reducedMotion) return undefined;
-    const context = gsap.context(() => {
-      gsap.fromTo(
-        '[data-word]',
-        { opacity: 0.14 },
-        {
-          opacity: 1,
-          stagger: 0.12,
-          ease: 'none',
-          scrollTrigger: { trigger: ref.current, start: 'top 78%', end: 'bottom 55%', scrub: true },
-        },
-      );
-    }, ref);
-    return () => context.revert();
-  }, []);
-
+// The last part of the home page scene (moved by src/lib/homeScene.js, which adds the sparks).
+export function AboutScene() {
   return (
-    <div ref={ref} className="mt-6 text-center">
-      <Title
-        id="about-title"
-        className="editorial text-[clamp(2.3rem,5.2vw,4.9rem)] leading-[1.05] text-white"
-      >
-        {STATEMENT.map((word, i) => (
-          <span key={i}>
-            <span data-word className="inline-block">
-              {word}
-            </span>
-            {word === 'event.' ? <br /> : ' '}
-          </span>
-        ))}
-      </Title>
-    </div>
+    <>
+      <div className="f24-rim" aria-hidden="true" />
+      <section className="f24-ink" aria-labelledby="about-title">
+        <h2 id="about-title" className="sr-only">
+          About FORGE24
+        </h2>
+        <p className="f24-say f24-say-a">{FIRST_LINE}</p>
+        <p className="f24-say f24-say-b">{SECOND_LINE}</p>
+      </section>
+    </>
   );
 }
 
-export default function About({ titleAs }) {
+// The same statement, standing still, at the top of the About page.
+function Statement() {
   return (
-    <Section id="about" aria-labelledby="about-title">
-      <div className="shell">
-        <div className="text-center" data-reveal>
-          <p className="eyebrow">What we stand for</p>
+    <section className="about-hero brand-dark" aria-labelledby="about-title">
+      <h1 id="about-title" className="about-hero-text">
+        <span className="sr-only">About FORGE24. Every name has a story. We forge it into trust.</span>
+        <span aria-hidden="true">{FIRST_LINE}</span>
+        <svg viewBox="1113.5 4 394 239.5" aria-hidden="true" focusable="false">
+          {LOGO_GLYPHS.filter((glyph) => glyph.kind === 'accent').map((glyph) => (
+            <path key={glyph.d} d={glyph.d} />
+          ))}
+        </svg>
+        <span aria-hidden="true">{SECOND_LINE}</span>
+      </h1>
+    </section>
+  );
+}
+
+// statement: true on the About page. The home page shows it as a scene instead.
+export default function About({ statement = false }) {
+  return (
+    <>
+      {statement && <Statement />}
+      <section id="about" className="sec bg-ink" aria-label="About us">
+        <div className="shell">
+          <p className="eyebrow">About us</p>
+          <div className="ab2" data-reveal>
+            <p className="ab2-lede">
+              FORGE24 is a marketing and communications agency that helps brands, businesses and their leaders
+              get <em>seen, understood and trusted.</em>
+            </p>
+            <div className="ab2-cols">
+              <p>
+                Our name is our method. To forge is to shape something with heat, skill and patience until it{' '}
+                <b className="f24-hl">lasts.</b> And 24? Your audience never switches off, so your story has
+                to stand strong at every hour.
+              </p>
+              <p>
+                Brand, digital, social, content and media speak here with <b className="f24-hl">one voice,</b>{' '}
+                so you sound like yourself wherever people find you. No noise: just clear ideas, steady
+                delivery and results reported exactly as they are.
+              </p>
+            </div>
+            <div className="ab2-foot">
+              <ul className="ab-tags" aria-label="What we work on">
+                {['Brand', 'Digital', 'Social', 'Content', 'Media'].map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+              <p className="ab-std">
+                <span>Accurate claims</span>
+                <span>Clear disclosures</span>
+                <span>Honest reporting</span>
+              </p>
+            </div>
+          </div>
         </div>
-        <Headline as={titleAs} />
-        <p
-          className="mx-auto mt-6 max-w-2xl text-center text-[1.0625rem] leading-relaxed text-bone/70"
-          data-reveal
-        >
-          Anyone can get talked about for a day. We help you get remembered for the right reasons. FORGE24 is
-          a communications partner for people and businesses whose reputation matters. We work your story the
-          way a blacksmith works metal: with heat, pressure and patience, until it holds.
-        </p>
-        <CardGrid items={PRINCIPLES} columns={3} />
-      </div>
-    </Section>
+      </section>
+    </>
   );
 }

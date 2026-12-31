@@ -14,7 +14,7 @@ export default function useTheme() {
     root.style.colorScheme = light ? 'light' : 'dark';
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', light ? '#F5F0EB' : '#080808');
+      ?.setAttribute('content', light ? '#f4f0ea' : '#080808');
   }, [light]);
 
   const toggle = (event) => {

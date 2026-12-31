@@ -2,7 +2,7 @@
 export const NAV_LINKS = [
   { path: '/about', label: 'About' },
   { path: '/services', label: 'Services' },
-  { path: '/media', label: 'Media' },
+  { path: '/media', label: 'Outreach' },
   { path: '/industries', label: 'Industries' },
   { path: '/insights', label: 'Insights' },
   { path: '/contact', label: 'Contact' },

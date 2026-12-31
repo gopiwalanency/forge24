@@ -54,7 +54,23 @@ export function buildFilm(svg, chapters, onUpdate) {
   gsap.set(words, { autoAlpha: 0 });
   gsap.set(confetti, { autoAlpha: 0, x: 330, y: 320 });
 
-  const tl = gsap.timeline({ paused: true, repeat: -1, onUpdate: () => onUpdate(tl.time()) });
+  const tl = gsap.timeline({ id: 'film', paused: true, repeat: -1, onUpdate: () => onUpdate(tl.time()) });
+  // On slow devices, draw about 30 frames a second instead of all of them.
+  const render = tl.render;
+  let lastDrawn = 0;
+  tl.render = (time, quiet, force) => {
+    const now = performance.now();
+    const skip =
+      !force &&
+      !quiet &&
+      !tl.paused() &&
+      document.documentElement.classList.contains('f24-lite') &&
+      now - lastDrawn < 30 &&
+      Math.abs(time - tl.totalTime()) < 0.2;
+    if (skip) return tl;
+    lastDrawn = now;
+    return render.call(tl, time, quiet, force);
+  };
   function rot(el, r, d, t, ease) {
     tl.to(el, { rotation: r, svgOrigin: '0 0', duration: d, ease: ease || 'power2.inOut' }, t);
   }

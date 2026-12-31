@@ -1,9 +1,9 @@
 import Icon from './Icon.jsx';
 
-// A row of icon cards. columns: how many sit side by side on desktop (3 or 4).
-export default function CardGrid({ items, columns = 4 }) {
+// A row of icon cards.
+export default function CardGrid({ items }) {
   return (
-    <ul className={`bn-grid bn-4 ${columns === 3 ? 'bn-3 ' : ''}mt-12`}>
+    <ul className="bn-grid bn-4 mt-12">
       {items.map((item) => (
         <li className="bn" key={item.title} data-reveal>
           <span className="bn-ic">

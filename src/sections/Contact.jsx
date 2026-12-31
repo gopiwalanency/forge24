@@ -1,4 +1,5 @@
 import ContactSlot from '../components/ContactSlot.jsx';
+import { CONFIG } from '../config.js';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import Section from '../components/Section.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
@@ -33,18 +34,31 @@ export default function Contact({ titleAs, enquiry, onEnquiryChange }) {
           title="Tell us your story."
           accent="Let's build it."
         >
-          Tell us about yourself and what you want to achieve. We will come back with a tailored plan and
-          everything you need to know about working with us.
+          Tell us about yourself and what you want to achieve. We will come back with a{' '}
+          <b className="f24-hl">tailored plan</b> and everything you need to know about working with us.
         </SectionHeading>
         <div className="mx-auto mt-14 max-w-3xl" data-reveal>
           <EnquiryForm values={enquiry} onChange={onEnquiryChange} />
         </div>
-        <div className="grid-cells mx-auto mt-14 max-w-4xl md:grid-cols-3" data-reveal data-slot-row>
+        <div className="grid-cells f24-reach mx-auto mt-14 max-w-4xl" data-reveal>
           <ContactCell
             title="Email"
             kind="email"
             linkClass="link-underline break-all text-lg font-semibold text-white"
           />
+          <div className="cell text-center">
+            <h3 className="text-sm text-ash">Address</h3>
+            <address className="mt-3 not-italic">
+              <a
+                className="link-underline text-lg font-semibold text-white"
+                href={CONFIG.addressUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {CONFIG.address.join(' ')}
+              </a>
+            </address>
+          </div>
           <ContactCell title="WhatsApp" kind="whatsapp-button" />
           <ContactCell
             title="Follow"

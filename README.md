@@ -17,7 +17,7 @@ npm run dev
 Vercel builds and deploys it using `vercel.json`. The enquiry form needs Vercel, which runs the `api/` folder. For any other host, upload the contents of `dist/` to the domain root and serve `index.html` for every unknown path, so addresses such as `/about` work.
 
 ## Before launch
-**Email, WhatsApp and social links** go in `src/config.js`. Anything left empty is hidden on the site.
+**Email, address, WhatsApp and social links** go in `src/config.js`. Anything left empty is hidden on the site.
 
 **Enquiry emails** are sent by `functions/sendEmail.js` through Gmail. In Vercel, open the project's Settings > Environment Variables, add these, then redeploy:
 
@@ -36,14 +36,15 @@ Never put these values in the code. Until they are set, the form tells visitors 
 - Services and their pages: `src/data/services.js`
 - Industries and sectors: `src/data/industries.js`
 - Media logos: `src/data/media.js`
-- Film captions, text cards and article teasers: `src/data/content.js`
+- Film captions, text cards, photo credits and article teasers: `src/data/content.js`
 - Privacy notice: `src/data/privacy.js`
 - Other headings and text: `src/sections/` and `src/pages/`
 - Header, menu, footer and form: `src/components/`
-- Illustrations: `src/art/`
+- Home opening scene: `src/lib/homeScene.js` and `src/lib/sparks.js`. Photo rail, sector wall and red band: `src/lib/sectionScenes.js`
+- Photos and sector artwork: `src/assets/`
 - Enquiry email: `functions/sendEmail.js`, called by `api/send-enquiry.js`
 
 `src/styles.css` is ready-made CSS compiled from Tailwind, and Tailwind itself is not installed. A new Tailwind class has no effect unless it is already in that file, so add plain CSS there instead.
 
 ## Images
-Service page photos load from Unsplash and are credited on each page. Media logos are trademarks of their owners.
+Photos are stored in `src/assets/`. The Unsplash photographers are credited in the footer, and the other pictures were made with AI. Media logos are trademarks of their owners.

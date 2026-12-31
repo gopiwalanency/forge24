@@ -1,146 +1,47 @@
-// Tabs in the Industries section.
+import entertainment from '../assets/sectors/entertainment.svg';
+import finance from '../assets/sectors/finance.svg';
+import technology from '../assets/sectors/technology.svg';
+import healthcare from '../assets/sectors/healthcare.svg';
+import consumer from '../assets/sectors/consumer.svg';
+import realEstate from '../assets/sectors/real-estate.svg';
+import manufacturing from '../assets/sectors/manufacturing.svg';
+import education from '../assets/sectors/education.svg';
+import hospitality from '../assets/sectors/hospitality.svg';
+import fashionLifestyle from '../assets/sectors/fashion-lifestyle.svg';
+import sports from '../assets/sectors/sports.svg';
+import nonProfit from '../assets/sectors/non-profit.svg';
+import andMore from '../assets/sectors/and-more.svg';
+
+// Who FORGE24 works with: the names in the Industries section.
 export const INDUSTRIES = [
-  {
-    id: 'founders',
-    label: 'Founders',
-    icon: 'founders',
-    caption: 'Founders',
-    title: 'A founder story investors, hires and customers recognise.',
-    text: 'Why you started and where you are going, told in a way that builds belief in you and your company.',
-    cta: 'Talk to us',
-  },
-  {
-    id: 'startups',
-    label: 'Startups',
-    icon: 'startups',
-    caption: 'Startups',
-    title: 'Credibility before you are famous.',
-    text: 'Early trust with customers, investors and talent, built on a clear and credible story.',
-    cta: 'Talk to us',
-  },
-  {
-    id: 'entrepreneurs',
-    label: 'Entrepreneurs',
-    icon: 'entrepreneurs',
-    caption: 'Entrepreneurs',
-    title: 'Visibility that matches your ambition.',
-    text: 'A clear story and the right visibility, so what you have built gets the attention it deserves.',
-    cta: 'Talk to us',
-  },
-  {
-    id: 'business-owners',
-    label: 'Business owners',
-    icon: 'business-owners',
-    caption: 'Business owners',
-    title: 'Credibility in your market.',
-    text: 'A trusted public presence that makes your business the obvious choice, locally and beyond.',
-    cta: 'Talk to us',
-  },
-  {
-    id: 'lawyers',
-    label: 'Consultants & experts',
-    icon: 'lawyers',
-    caption: 'Consultants & experts',
-    title: 'Expertise made visible.',
-    text: 'Articles, commentary and thought leadership that show what you know. For regulated professions, we work only within what your professional body permits.',
-    cta: 'Talk to us',
-  },
-  {
-    id: 'creators',
-    label: 'Creators',
-    icon: 'creators',
-    caption: 'Creators',
-    title: 'Recognition beyond your own channels.',
-    text: 'Credibility outside the feed, so brands, partners and audiences take your work seriously.',
-    cta: 'Talk to us',
-  },
-  {
-    id: 'artists',
-    label: 'Artists',
-    icon: 'artists',
-    caption: 'Artists',
-    title: 'The work, and the person behind it.',
-    text: 'A story that puts your work in front of the people who should see it, and helps them remember you.',
-    cta: 'Talk to us',
-  },
-  {
-    id: 'entertainers',
-    label: 'Entertainers',
-    icon: 'entertainers',
-    caption: 'Entertainers',
-    title: 'A reputation that holds up under attention.',
-    text: 'A consistent public image, so every appearance adds to the same story.',
-    cta: 'Talk to us',
-  },
-  {
-    id: 'athletes',
-    label: 'Athletes',
-    icon: 'athletes',
-    caption: 'Athletes',
-    title: 'Your story beyond the scoreboard.',
-    text: 'The discipline, setbacks and character behind the results, shared in a way fans and sponsors connect with.',
-    cta: 'Talk to us',
-  },
-  {
-    id: 'chefs',
-    label: 'Chefs & restaurateurs',
-    icon: 'chefs',
-    caption: 'Chefs & restaurateurs',
-    title: 'Let the food, and the story behind it, travel.',
-    text: 'A story that brings people to your table and keeps them talking about it long after the meal.',
-    cta: 'Talk to us',
-  },
-  {
-    id: 'educators',
-    label: 'Educators & institutions',
-    icon: 'educators',
-    caption: 'Educators & institutions',
-    title: 'Clear communication that builds trust.',
-    text: 'Communication that builds confidence with students, parents and the communities you serve.',
-    cta: 'Talk to us',
-  },
-  {
-    id: 'doctors',
-    label: 'Healthcare',
-    icon: 'doctors',
-    caption: 'Healthcare',
-    title: 'Health awareness, done responsibly.',
-    text: "Public health education and awareness that follows the National Medical Commission's guidelines. We do not promote individual practices or seek patients for anyone.",
-    cta: 'Talk to us',
-  },
-  {
-    id: 'more',
-    label: 'And many more',
-    icon: 'more',
-    caption: 'Anyone with a story',
-    title: 'This list is where we start, not where we stop.',
-    text: 'Our focus is founders, startups and experts. Beyond that, if you have a story worth telling and a reputation worth building, talk to us.',
-    cta: 'Tell us your story',
-    tags: [
-      'NGOs',
-      'Family businesses',
-      'Designers',
-      'Architects',
-      'Consultants',
-      'Coaches',
-      'Authors',
-      'and you',
-    ],
-  },
+  { icon: 'founders', label: 'Founders' },
+  { icon: 'startups', label: 'Startups' },
+  { icon: 'entrepreneurs', label: 'Entrepreneurs' },
+  { icon: 'business-owners', label: 'Business owners' },
+  { icon: 'lawyers', label: 'Consultants & experts' },
+  { icon: 'creators', label: 'Creators' },
+  { icon: 'artists', label: 'Artists' },
+  { icon: 'entertainers', label: 'Entertainers' },
+  { icon: 'athletes', label: 'Athletes' },
+  { icon: 'chefs', label: 'Chefs & restaurateurs' },
+  { icon: 'educators', label: 'Educators & institutions' },
+  { icon: 'doctors', label: 'Healthcare' },
+  { icon: 'more', label: 'And many more' },
 ];
 
+// The cards on the turning wall. "ink" is the colour of the name, chosen to stand out on the card.
 export const SECTORS = [
-  'Entertainment',
-  'Finance',
-  'Technology',
-  'Healthcare',
-  'Consumer',
-  'Real Estate',
-  'Manufacturing',
-  'Education',
-  'Hospitality',
-  'Fashion & Lifestyle',
-  'Sports',
-  'Non-profit',
-  'and more',
+  { name: 'Entertainment', art: entertainment, ink: '#F5F0EB' },
+  { name: 'Finance', art: finance, ink: '#F5F0EB' },
+  { name: 'Technology', art: technology, ink: '#111010' },
+  { name: 'Healthcare', art: healthcare, ink: '#111010' },
+  { name: 'Consumer', art: consumer, ink: '#F5F0EB' },
+  { name: 'Real estate', art: realEstate, ink: '#111010' },
+  { name: 'Manufacturing', art: manufacturing, ink: '#F5F0EB' },
+  { name: 'Education', art: education, ink: '#F5F0EB' },
+  { name: 'Hospitality', art: hospitality, ink: '#111010' },
+  { name: 'Fashion & lifestyle', art: fashionLifestyle, ink: '#111010' },
+  { name: 'Sports', art: sports, ink: '#F5F0EB' },
+  { name: 'Non-profit', art: nonProfit, ink: '#111010' },
+  { name: 'And more', art: andMore, ink: '#F5F0EB' },
 ];

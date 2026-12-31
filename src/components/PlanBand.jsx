@@ -1,3 +1,5 @@
+import useScene from '../hooks/useScene.js';
+import { planZoom } from '../lib/sectionScenes.js';
 import Button from './Button.jsx';
 import ContactSlot from './ContactSlot.jsx';
 
@@ -22,5 +24,17 @@ export default function PlanBand({ id }) {
         </div>
       </div>
     </section>
+  );
+}
+
+// The home page version, which opens up to fill the screen as it arrives.
+export function PlanBandZoom({ id }) {
+  const wrap = useScene(planZoom);
+  return (
+    <div ref={wrap} className="f24-plan">
+      <div className="f24-plan-stage">
+        <PlanBand id={id} />
+      </div>
+    </div>
   );
 }

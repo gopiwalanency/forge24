@@ -17,6 +17,19 @@ const SHAPES = {
       <path d="M12 15.5s-3-1.8-3-4a1.6 1.6 0 013-.8 1.6 1.6 0 013 .8c0 2.2-3 4-3 4zM11 19h2" />
     </>
   ),
+  'on-screen-on-air': (
+    <>
+      <rect x="2" y="6" width="20" height="14" rx="3" />
+      <path d="M8 2l4 4 4-4" />
+      <path d="M10 10.2v5.6l5-2.8z" />
+    </>
+  ),
+  'speaking-recognition': (
+    <>
+      <path d="M7 4h10v5a5 5 0 01-10 0z" />
+      <path d="M7 5H4a3 3 0 003 5M17 5h3a3 3 0 01-3 5M12 14v6M8 21h8" />
+    </>
+  ),
   'leadership-communication': (
     <>
       <circle cx="12" cy="8" r="4" />

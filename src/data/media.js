@@ -15,7 +15,7 @@ import timesOfIndia from '../assets/media/times-of-india.webp';
 export const MEDIA_ROWS = [
   {
     reverse: false,
-    speed: '48s',
+    speed: '96s',
     logos: [
       { name: 'The Economic Times', src: theEconomicTimes },
       { name: 'Moneycontrol', src: moneycontrol },
@@ -27,7 +27,7 @@ export const MEDIA_ROWS = [
   },
   {
     reverse: true,
-    speed: '56s',
+    speed: '112s',
     logos: [
       { name: 'Forbes India', src: forbesIndia },
       { name: 'Financial Express', src: financialExpress },

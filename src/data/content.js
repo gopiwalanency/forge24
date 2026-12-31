@@ -1,34 +1,51 @@
+import credibility from '../assets/why-pr/credibility.webp';
+import recall from '../assets/why-pr/recall.webp';
+import trust from '../assets/why-pr/trust.webp';
+import visibility from '../assets/why-pr/visibility.webp';
+
+// The photo cards in the Why PR section.
 export const BENEFITS = [
   {
     icon: 'visibility',
-    title: 'Visibility.',
-    text: 'Be found where your audience already reads, listens and watches.',
+    title: 'Visibility',
+    text: 'Be found where your audience already looks.',
+    photo: visibility,
+    alt: 'A person on a dark stage under a red spotlight, facing a full arena',
   },
   {
     icon: 'reputation-management',
-    title: 'Credibility.',
-    text: 'When respected voices speak about you, your story carries real weight.',
+    title: 'Credibility',
+    text: 'Respected voices give your story weight.',
+    photo: credibility,
+    alt: 'A person reading a newspaper by a window',
   },
   {
     icon: 'trust',
-    title: 'Trust.',
-    text: 'One consistent story on every platform builds belief, little by little.',
-  },
-  {
-    icon: 'digital-communication',
-    title: 'Search presence.',
-    text: 'Coverage on established sites shapes what people see when they search your name.',
-  },
-  {
-    icon: 'startups',
-    title: 'Opportunities.',
-    text: 'Being known and trusted opens doors to clients, partners, investors and good people.',
+    title: 'Trust',
+    text: 'One consistent story builds belief over time.',
+    photo: trust,
+    alt: 'A team with their hands stacked together',
   },
   {
     icon: 'recall',
-    title: 'Recall.',
-    text: 'A clear story makes you the name people remember and recommend.',
+    title: 'Recall',
+    text: 'Be the name people remember and recommend.',
+    photo: recall,
+    alt: 'One person in a red coat standing still in a blurred, dark crowd',
   },
+];
+
+// Photographers credited in the footer. All photos are on Unsplash.
+export const PHOTO_CREDITS = [
+  { name: 'Priscilla Du Preez', id: 'GgtxccOjIXE' },
+  { name: 'Rineshkumar Ghirao', id: 'UdDjFekHQuk' },
+  { name: 'Árpád Czapp', id: 'Cg94g0QFHv4' },
+  { name: 'Flipsnack', id: 'vKhHs0ZUP5Q' },
+  { name: 'Sergey Zolkin', id: '_UeY8aTI6d0' },
+  { name: 'Christina @ wocintechchat.com', id: 'Q80LYxv_Tbs' },
+  { name: 'Hc Digital', id: '_1J2AioiNC0' },
+  { name: 'Xavier Praillet', id: 'qk8R17BT5FY' },
+  { name: 'Fotografía Editorial', id: 'bZfu7Tmtu90' },
 ];
 
 // Article teasers. They are all shown as "Coming soon".
@@ -72,11 +89,11 @@ export const FILM_CHAPTERS = [
     seconds: 6,
     text: 'Maya is brilliant at what she does. Search her name, and nothing comes up.',
   },
-  { name: 'Story', seconds: 6, text: 'PR finds the story only she can tell, and why it matters.' },
+  { name: 'Story', seconds: 6, text: 'PR finds the story only she can tell and shows why it matters.' },
   {
     name: 'Audience',
     seconds: 6,
-    text: 'Marketing finds the people who need to hear it, and where they already are.',
+    text: 'Marketing finds the people who need to hear it and meets them where they already are.',
   },
   { name: 'Attention', seconds: 6, text: 'Her story shows up where they look. People start to notice.' },
   {
@@ -94,25 +111,6 @@ export const FILM_CHAPTERS = [
     name: 'Reputation',
     seconds: 8,
     text: 'Search her name now, and a story people trust comes up. That is reputation.',
-  },
-];
-
-// The three cards in the About section.
-export const PRINCIPLES = [
-  {
-    icon: 'visibility',
-    title: 'We solve',
-    text: 'The gap between who you really are and what people think about you.',
-  },
-  {
-    icon: 'brand-storytelling',
-    title: 'We build',
-    text: 'Clear stories, honest coverage and trust that lasts.',
-  },
-  {
-    icon: 'founders',
-    title: 'We serve',
-    text: 'Anyone whose name matters, from first-time founders to large institutions.',
   },
 ];
 
