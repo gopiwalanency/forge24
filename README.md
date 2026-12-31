@@ -30,13 +30,13 @@ Vercel builds and deploys it using `vercel.json`. The enquiry form needs Vercel,
 Never put these values in the code. Until they are set, the form tells visitors that their message was not sent. To send real emails from your computer, copy `.env.example` to `.env.local` and fill it in.
 
 ## Pages
-`/`, `/about`, `/services`, `/services/<name>`, `/media`, `/industries`, `/insights`, `/contact` and `/privacy`. They are listed in `src/App.jsx`. The home page reuses the same sections as the pages, so one edit updates both.
+`/`, `/about`, `/services`, `/services/<name>`, `/media`, `/industries`, `/contact` and `/privacy`. They are listed in `src/App.jsx`. The home page reuses the same sections as the pages, so one edit updates both.
 
 ## Edit
 - Services and their pages: `src/data/services.js`
 - Industries and sectors: `src/data/industries.js`
 - Media logos: `src/data/media.js`
-- Film captions, text cards, photo credits and article teasers: `src/data/content.js`
+- Film captions, text cards and photo credits: `src/data/content.js`
 - Privacy notice: `src/data/privacy.js`
 - Other headings and text: `src/sections/` and `src/pages/`
 - Header, menu, footer and form: `src/components/`

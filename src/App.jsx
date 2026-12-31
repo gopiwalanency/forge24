@@ -17,10 +17,8 @@ import ServicePage from './pages/ServicePage.jsx';
 import About from './sections/About.jsx';
 import Contact from './sections/Contact.jsx';
 import Industries from './sections/Industries.jsx';
-import Insights from './sections/Insights.jsx';
 import MediaNetwork from './sections/MediaNetwork.jsx';
 import Services from './sections/Services.jsx';
-import WhatIsPr from './sections/WhatIsPr.jsx';
 import WhyPr from './sections/WhyPr.jsx';
 
 const HOME_TITLE = document.title;
@@ -33,7 +31,6 @@ const SECTION_PAGES = {
     sections: (
       <>
         <About statement />
-        <WhatIsPr />
         <WhyPr />
         {planBand}
       </>
@@ -62,15 +59,6 @@ const SECTION_PAGES = {
     sections: (
       <>
         <Industries titleAs="h1" />
-        {planBand}
-      </>
-    ),
-  },
-  '/insights': {
-    name: 'Insights',
-    sections: (
-      <>
-        <Insights titleAs="h1" />
         {planBand}
       </>
     ),

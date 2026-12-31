@@ -48,40 +48,6 @@ export const PHOTO_CREDITS = [
   { name: 'Fotografía Editorial', id: 'bZfu7Tmtu90' },
 ];
 
-// Article teasers. They are all shown as "Coming soon".
-export const ARTICLES = [
-  {
-    category: 'Reputation management',
-    title: 'Publicity is an event. Reputation is an asset.',
-    cover: {
-      background: '#1b1b1b',
-      gradient:
-        'linear-gradient(116deg, transparent 53%, rgba(237,23,52,0.18) 53.4%, rgba(80,70,70,0.25) 61%, rgba(60,58,58,0.18) 100%)',
-      beam: { left: '65%', rotate: '26deg' },
-    },
-  },
-  {
-    category: 'Media trends',
-    title: 'Earned, paid and owned. A plain guide to media coverage.',
-    cover: {
-      background: '#111111',
-      gradient:
-        'linear-gradient(119deg, transparent 45%, rgba(237,23,52,0.18) 45.4%, rgba(80,70,70,0.25) 53%, rgba(60,58,58,0.18) 100%)',
-      beam: { left: '57%', rotate: '29deg' },
-    },
-  },
-  {
-    category: 'Brand communication',
-    title: 'What makes an award entry worth reading',
-    cover: {
-      background: '#1b1b1b',
-      gradient:
-        'linear-gradient(127deg, transparent 42%, rgba(237,23,52,0.18) 42.4%, rgba(80,70,70,0.25) 50%, rgba(60,58,58,0.18) 100%)',
-      beam: { left: '54%', rotate: '37deg' },
-    },
-  },
-];
-
 // Chapters of the animated film in the hero.
 export const FILM_CHAPTERS = [
   {
@@ -111,29 +77,5 @@ export const FILM_CHAPTERS = [
     name: 'Reputation',
     seconds: 8,
     text: 'Search her name now, and a story people trust comes up. That is reputation.',
-  },
-];
-
-// The four cards in the What Is PR section.
-export const PR_BASICS = [
-  {
-    icon: 'brand-storytelling',
-    title: 'It starts with a story.',
-    text: 'Every person and every business has one. PR finds the part that matters to others and tells it clearly.',
-  },
-  {
-    icon: 'public-relations',
-    title: 'It is told by others.',
-    text: 'When journalists, experts and customers speak about you, people listen, and they remember.',
-  },
-  {
-    icon: 'recall',
-    title: 'It builds over time.',
-    text: 'Every story adds to the last one. Steady communication turns attention into lasting trust.',
-  },
-  {
-    icon: 'reputation-management',
-    title: 'It keeps you steady.',
-    text: 'A strong reputation helps you stay credible and calm when things get difficult.',
   },
 ];
