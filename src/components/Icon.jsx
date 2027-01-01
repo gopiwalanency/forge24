@@ -1,36 +1,23 @@
 const SHAPES = {
-  'public-relations': (
+  'pr-media': (
     <>
       <path d="M4 5h11a2 2 0 012 2v6a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V7a2 2 0 012-2z" />
       <path d="M19 9h1a2 2 0 012 2v6a2 2 0 01-2 2h-1v2l-3-2h-4" />
     </>
   ),
-  'brand-storytelling': (
+  'brand-content': (
     <>
       <path d="M12 20h9" />
       <path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z" />
     </>
   ),
-  'digital-communication': (
+  'social-media': (
     <>
       <rect x="6" y="2" width="12" height="20" rx="3" />
       <path d="M12 15.5s-3-1.8-3-4a1.6 1.6 0 013-.8 1.6 1.6 0 013 .8c0 2.2-3 4-3 4zM11 19h2" />
     </>
   ),
-  'on-screen-on-air': (
-    <>
-      <rect x="2" y="6" width="20" height="14" rx="3" />
-      <path d="M8 2l4 4 4-4" />
-      <path d="M10 10.2v5.6l5-2.8z" />
-    </>
-  ),
-  'speaking-recognition': (
-    <>
-      <path d="M7 4h10v5a5 5 0 01-10 0z" />
-      <path d="M7 5H4a3 3 0 003 5M17 5h3a3 3 0 01-3 5M12 14v6M8 21h8" />
-    </>
-  ),
-  'leadership-communication': (
+  'personal-branding': (
     <>
       <circle cx="12" cy="8" r="4" />
       <path d="M4 21v-1a6 6 0 0112 0v1" />
@@ -41,12 +28,6 @@ const SHAPES = {
     <>
       <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
       <path d="M8.5 12l2.5 2.5 4.5-5" />
-    </>
-  ),
-  'corporate-communication': (
-    <>
-      <path d="M4 21V7l8-4 8 4v14" />
-      <path d="M9 21v-5h6v5M8 10h2M14 10h2M8 13.5h2M14 13.5h2" />
     </>
   ),
   founders: (

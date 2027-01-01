@@ -95,18 +95,16 @@ export default function MediaNetwork({ titleAs }) {
           title="Your story deserves the"
           accent="right platform."
         >
-          Across print, digital and broadcast, we pitch your story to the editors and platforms your audience
-          reads, watches and trusts. Coverage is never guaranteed.
+          Every audience has places it reads, watches and trusts. We help you find the ones that suit your
+          story.
         </SectionHeading>
       </div>
       <LogoRails />
       <div className="shell mt-8">
         <p className="mx-auto max-w-3xl text-center text-sm leading-relaxed text-ash">
-          Logos show the kinds of platforms we approach on your behalf and are trademarks of their respective
-          owners. These publications are not partners of FORGE24 and do not endorse us. Earned coverage
-          depends on each publication's own editorial decision and is never guaranteed. Where a client chooses
-          a sponsored placement, we say so up front, and it is published under the publication's own
-          paid-content label.
+          Logos are trademarks of their owners, shown only as examples. These publications are not our
+          partners and do not endorse us. Earned coverage is an editorial decision and never guaranteed. Paid
+          placements are agreed up front and labelled as paid.
         </p>
       </div>
     </Section>

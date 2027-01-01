@@ -30,12 +30,13 @@ export default function Contact({ titleAs, enquiry, onEnquiryChange }) {
         <SectionHeading
           id="contact-title"
           as={titleAs}
-          eyebrow="Looking for PR & communications?"
+          eyebrow="Looking for a PR & marketing agency?"
           title="Tell us your story."
           accent="Let's build it."
         >
           Tell us about yourself and what you want to achieve. We will come back with a{' '}
-          <b className="f24-hl">tailored plan</b> and everything you need to know about working with us.
+          <b className="f24-hl">tailored plan</b> and everything you need to know about working with us. Based
+          in Vadodara (Baroda), open to brands across Gujarat and India.
         </SectionHeading>
         <div className="mx-auto mt-14 max-w-3xl" data-reveal>
           <EnquiryForm values={enquiry} onChange={onEnquiryChange} />

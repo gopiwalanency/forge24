@@ -43,8 +43,6 @@ export const PHOTO_CREDITS = [
   { name: 'Flipsnack', id: 'vKhHs0ZUP5Q' },
   { name: 'Sergey Zolkin', id: '_UeY8aTI6d0' },
   { name: 'Christina @ wocintechchat.com', id: 'Q80LYxv_Tbs' },
-  { name: 'Hc Digital', id: '_1J2AioiNC0' },
-  { name: 'Xavier Praillet', id: 'qk8R17BT5FY' },
   { name: 'Fotografía Editorial', id: 'bZfu7Tmtu90' },
 ];
 
@@ -55,7 +53,7 @@ export const FILM_CHAPTERS = [
     seconds: 6,
     text: 'Maya is brilliant at what she does. Search her name, and nothing comes up.',
   },
-  { name: 'Story', seconds: 6, text: 'PR finds the story only she can tell and shows why it matters.' },
+  { name: 'Story', seconds: 6, text: 'Branding finds the story only she can tell and shows why it matters.' },
   {
     name: 'Audience',
     seconds: 6,

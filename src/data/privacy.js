@@ -16,7 +16,7 @@ export const PRIVACY = [
   },
   {
     title: 'Who else handles it.',
-    text: "Enquiries are delivered to us by email, through our website host (Vercel) and Google Gmail. If you message us on WhatsApp, WhatsApp's own privacy terms also apply. These providers handle your data only to deliver your message to us.",
+    text: "Enquiries are delivered to us by email, through our website host (Vercel) and Google Gmail. If you message us on WhatsApp, WhatsApp's own privacy terms also apply. These providers handle your data only to deliver your message to us. Our services are carried out by independent specialists. We share your details with a specialist only when you agree to it, and only what they need for your work.",
   },
   {
     title: 'How long we keep it.',

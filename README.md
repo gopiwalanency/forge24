@@ -1,6 +1,6 @@
 # Forge 24
 
-Website for FORGE24, a PR and strategic communications agency. Built with React and Vite, with GSAP and Lenis for the animations and smooth scrolling.
+Website for FORGE24, a PR and marketing agency in Vadodara, Gujarat. Built with React and Vite, with GSAP and Lenis for the animations and smooth scrolling.
 
 ## Run locally
 Needs Node.js 20.19 or newer.

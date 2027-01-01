@@ -10,7 +10,7 @@ export const CONFIG = {
 
   // WhatsApp number with country code, digits only, e.g. '919800000000'.
   whatsapp: '',
-  whatsappMessage: "Hello FORGE24, I'd like to talk about PR and communications.",
+  whatsappMessage: "Hello FORGE24, I'd like to talk about marketing my brand.",
 
   // Full profile URLs. Leave empty to hide.
   socials: { LinkedIn: '', Instagram: '', X: '', YouTube: '' },

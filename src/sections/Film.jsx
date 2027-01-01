@@ -97,7 +97,7 @@ export default function Film() {
       <div className="shell relative">
         <div className="fh-head">
           <div>
-            <p className="eyebrow">PR &amp; strategic communications</p>
+            <p className="eyebrow">PR &amp; Marketing Agency</p>
             <h1 id="film-title" className="display fh-title mt-3 text-white">
               <span className="sr-only">
                 FORGE24. Make your brand heard, visible, trusted and remembered.
@@ -117,7 +117,7 @@ export default function Film() {
           </div>
           <div className="fh-side" style={{ '--d': '.12s' }}>
             <p className="text-[1.0625rem] leading-relaxed text-bone/75">
-              Every great reputation starts with a story. See how one becomes trust, in under a minute.
+              We make new brands known and trusted. See how one story becomes a reputation, in under a minute.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button href="/contact" arrow>
@@ -131,8 +131,7 @@ export default function Film() {
         </div>
         <Player />
         <p className="fm-note text-center" style={{ '--d': '.36s' }}>
-          An illustrated story, not a real client. Media coverage always depends on each publication's own
-          editorial decisions.
+          An illustrated story, not a real client. Every brand's journey is different.
         </p>
       </div>
     </section>

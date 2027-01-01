@@ -57,7 +57,7 @@ export default function About({ statement = false }) {
           <p className="eyebrow">About us</p>
           <div className="ab2" data-reveal>
             <p className="ab2-lede">
-              FORGE24 is a marketing and communications agency that helps brands, businesses and their leaders
+              FORGE24 is a PR and marketing agency in Vadodara that helps brands, businesses and their leaders
               get <em>seen, understood and trusted.</em>
             </p>
             <div className="ab2-cols">
@@ -67,14 +67,15 @@ export default function About({ statement = false }) {
                 to stand strong at every hour.
               </p>
               <p>
-                Brand, digital, social, content and media speak here with <b className="f24-hl">one voice,</b>{' '}
-                so you sound like yourself wherever people find you. No noise: just clear ideas, steady
-                delivery and results reported exactly as they are.
+                Brand, content, social, media and reputation speak here with{' '}
+                <b className="f24-hl">one voice.</b> Independent specialists carry out the work and we bring
+                them together, so you have one point of contact, clear updates and results reported exactly as
+                they are.
               </p>
             </div>
             <div className="ab2-foot">
               <ul className="ab-tags" aria-label="What we work on">
-                {['Brand', 'Digital', 'Social', 'Content', 'Media'].map((name) => (
+                {['Brand', 'Content', 'Social', 'Media', 'Reputation'].map((name) => (
                   <li key={name}>{name}</li>
                 ))}
               </ul>

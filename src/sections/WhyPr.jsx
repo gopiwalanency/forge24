@@ -13,13 +13,13 @@ export default function WhyPr() {
         <div className="shell">
           <div className="f24-track">
             <div className="text-center">
-              <p className="eyebrow">Why PR</p>
+              <p className="eyebrow">Why it matters</p>
               <h2 id="why-title" className="display display-lg mx-auto mt-4 max-w-[18ch] text-white">
-                What good PR <span className="accent">stands for.</span>
+                What good marketing <span className="accent">stands{'\u00a0'}for.</span>
               </h2>
               <p className="mx-auto mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-bone/70">
-                The strongest coverage is <b className="f24-hl">earned.</b> Anything paid is clearly labelled
-                as paid. Over time, good communication gives you four things.
+                The strongest attention is <b className="f24-hl">earned.</b> Anything paid is clearly labelled
+                as paid. Over time, good marketing gives you four things.
               </p>
               <p className="f24-ai mt-4 text-sm text-ash">Illustrative images.</p>
               <ol className="f24-four" aria-hidden="true">

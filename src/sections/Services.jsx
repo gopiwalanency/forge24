@@ -4,7 +4,8 @@ import Section from '../components/Section.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import { SERVICES } from '../data/services.js';
 
-const INTRO = 'Eight areas of communication, each shaped around your goals. Choose one to see how it works.';
+const INTRO =
+  'From first impression to lasting reputation, we are with you at every step. Open a card to explore.';
 const COPIES = [1, 2];
 
 function ServiceCard({ service, className, ...props }) {
@@ -26,7 +27,6 @@ function ServiceCard({ service, className, ...props }) {
           {service.name}
         </a>
       </h3>
-      <p className="ex-d">{service.tagline}.</p>
       <span className="ex-link" aria-hidden="true">
         →
       </span>

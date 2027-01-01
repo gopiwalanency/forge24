@@ -7,7 +7,7 @@ import { SERVICES } from '../data/services.js';
 import usePageMotion from '../hooks/usePageMotion.js';
 
 function Photo({ service }) {
-  const { src, alt, credit } = service.photo;
+  const { src, alt } = service.photo;
   return (
     <figure className="sv-art brand-dark scn-bg">
       <span className="sv-photo">
@@ -16,19 +16,64 @@ function Photo({ service }) {
       <span className="sv-art-ic">
         <Icon name={service.icon} className="h-6 w-6" />
       </span>
-      <figcaption className="sv-credit">
-        {credit ? (
-          <>
-            Illustrative photo ·{' '}
-            <a href={credit} target="_blank" rel="noopener">
-              Unsplash
-            </a>
-          </>
-        ) : (
-          'Illustrative image'
-        )}
-      </figcaption>
     </figure>
+  );
+}
+
+// Each service shows its four steps in its own way. The designs are in styles.css, under ".sx-...".
+const LOOKS = {
+  brand: 'sx-brand',
+  social: 'sx-social',
+  press: 'sx-press',
+  stage: 'sx-stage brand-dark',
+  reputation: 'sx-rep',
+};
+
+function Step({ look, step, index }) {
+  const number = (
+    <span className="sx-n" aria-hidden="true">
+      0{index + 1}
+    </span>
+  );
+  if (look === 'social') {
+    return (
+      <li className="sx-s" data-reveal>
+        <div className="sx-bar" aria-hidden="true">
+          {number}
+          <i />
+        </div>
+        <div className="sx-pic">
+          <h3 className="sx-t">{step.title}</h3>
+        </div>
+        <div className="sx-act" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" />
+          </svg>
+          <svg viewBox="0 0 24 24">
+            <path d="M4 5h16v11H9l-5 4z" />
+          </svg>
+          <svg viewBox="0 0 24 24">
+            <path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" />
+          </svg>
+        </div>
+        <p className="sx-d">{step.text}</p>
+      </li>
+    );
+  }
+  return (
+    <li className="sx-s" data-reveal>
+      {look === 'reputation' ? (
+        <span className="sx-ring" style={{ '--v': `${(index + 1) * 25}%` }} aria-hidden="true">
+          {number}
+        </span>
+      ) : (
+        number
+      )}
+      <div>
+        <h3 className="sx-t">{step.title}</h3>
+        <p className="sx-d">{step.text}</p>
+      </div>
+    </li>
   );
 }
 
@@ -44,10 +89,12 @@ export default function ServicePage({ service, onEnquire }) {
         <div className="fh-bg" aria-hidden="true">
           <span className="fh-glow" />
         </div>
-        <div className="shell grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div
+          className={`shell${service.photoFirst ? ' hero-flip' : ''} grid items-center gap-8 lg:grid-cols-12 lg:gap-12`}
+        >
           <div className="lg:col-span-7" data-hero-in>
             <Breadcrumbs parents={[{ path: '/services', label: 'Services' }]} current={service.name} />
-            <p className="eyebrow mt-6">Service</p>
+            <p className="eyebrow mt-6">Services</p>
             <h1 id="sv-title" className="display sv-title mt-4 text-white">
               {service.title[0]} <span className="accent">{service.title[1]}</span>
             </h1>
@@ -67,27 +114,23 @@ export default function ServicePage({ service, onEnquire }) {
         </div>
       </section>
       <section id="how-it-works" className="sv-sec bg-ink" aria-labelledby="sv-how">
-        <div className="shell">
-          <div className="sv-head" data-reveal>
-            <p className="eyebrow">How it works</p>
-            <h2 id="sv-how" className="display sv-h2 mt-3 text-white" data-reveal-heading>
-              {how.title[0]} <span className="accent">{how.title[1]}</span>
-            </h2>
+        <div className={`shell sx ${LOOKS[how.look]}`}>
+          <div className="sx-head" data-reveal>
+            <div>
+              <p className="eyebrow">How it works</p>
+              <h2 id="sv-how" className="display sv-h2 mt-3 text-white" data-reveal-heading>
+                {how.title[0]} <span className="accent">{how.title[1]}</span>
+              </h2>
+            </div>
             <div className="sv-writeup">
               {how.paragraphs.map((text) => (
                 <p key={text}>{text}</p>
               ))}
             </div>
           </div>
-          <ol className="sv-steps mt-8">
+          <ol className="sx-l">
             {how.steps.map((step, i) => (
-              <li className="sv-step" key={step.title} data-reveal>
-                <span className="sv-step-n" aria-hidden="true">
-                  0{i + 1}
-                </span>
-                <h3 className="sv-step-t">{step.title}</h3>
-                <p className="sv-step-d">{step.text}</p>
-              </li>
+              <Step key={step.title} look={how.look} step={step} index={i} />
             ))}
           </ol>
         </div>

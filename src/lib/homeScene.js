@@ -10,12 +10,15 @@ import { LOGO_24_BOX, makeSparks } from './sparks.js';
 
 // When each part plays, as a share of the whole scene.
 const BEATS = {
-  turn: [0, 0.156],
-  fan: [0.156, 0.1835],
-  prism: [0.1835, 0.5963],
-  cut: [0.5963, 0.7064],
-  orb: [0.6514, 1],
+  turn: [0, 0.1895],
+  fan: [0.1895, 0.2229],
+  prism: [0.2229, 0.5095],
+  cut: [0.5095, 0.6433],
+  orb: [0.5765, 1],
 };
+
+// The cards stand this many degrees apart, whatever their number.
+const STEP = 45;
 
 const SVG = 'http://www.w3.org/2000/svg';
 const clamp = gsap.utils.clamp(0, 1);
@@ -79,7 +82,7 @@ function build(act, phone) {
   const filmTimeline = gsap.getById('film');
 
   const count = faces.length;
-  const STEP = 360 / count;
+  const LOOP = count * STEP;
   const LENS = phone ? 1100 : 1500;
 
   // Parts that only exist while the scene runs.
@@ -174,7 +177,7 @@ function build(act, phone) {
     prism.style.top = `${g.cy}px`;
     ribbon.style.top = `${phone ? g.L.ribbon : g.cy}px`; // narrow screens: above the cards, not behind them
     if (phone) ribbon.style.fontSize = `${g.L.font}px`;
-    g.R = (g.cw / 2 / Math.tan(Math.PI / count)) * 1.05;
+    g.R = (g.cw / 2 / Math.tan(Math.PI / (360 / STEP))) * 1.05;
     panel.style.transformOrigin = `${g.fx}px ${g.fy}px`;
     hand.style.width = `${g.cw}px`;
     hand.style.height = `${g.ch}px`;
@@ -262,8 +265,8 @@ function build(act, phone) {
     const front = Math.round(deck.angle / STEP);
     faces.forEach((face, i) => {
       const shade = shades[i];
-      const away = i * STEP - deck.angle;
-      const turned = Math.abs(((((away + 540) % 360) + 360) % 360) - 180);
+      const away = ((((i * STEP - deck.angle + LOOP * 1.5) % LOOP) + LOOP) % LOOP) - LOOP / 2;
+      const turned = Math.abs(away);
       const seen = turned < 80 && (i === front || deck.spread > 0);
       put(face, 'opacity', seen ? 1 : 0);
       put(face, 'pointerEvents', calm && i === front ? 'auto' : 'none');
