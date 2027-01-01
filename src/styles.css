@@ -150,7 +150,7 @@ body {
 @media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
   .f24-act {
     position: relative;
-    height: 656vh;
+    height: calc(100lvh + max(556vh, 5000px)); /* the minimum keeps short laptop screens from rushing */
     --paper: var(--pg);
     --cw: 400px;
     --ch: 560px;
@@ -516,7 +516,7 @@ body {
   }
   /* 5 rail: Why PR */
   .f24-rail {
-    height: 300vh;
+    height: calc(100lvh + 175vw); /* the cards move sideways about as fast as the page scrolls */
     position: relative;
   }
   .f24-rail > section {
@@ -650,9 +650,6 @@ body {
 }
 /* the same scenes on phones and portrait tablets */
 @media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) and (min-height: 500px) {
-  .f24-act {
-    height: 567vh;
-  }
   .f24-stage .film-hero {
     display: block;
     inset: calc(var(--header-h) + var(--fi)) var(--fi) auto;
@@ -735,9 +732,6 @@ body {
     font-size: min(14.2vw, 6.4rem);
     bottom: calc(var(--lift) + 7svh);
   }
-  .f24-rail {
-    height: 330vh;
-  }
   .f24-track {
     gap: 12px;
     padding: calc(var(--header-h) + 14px) var(--gutter) 16px;
@@ -772,6 +766,22 @@ body {
   }
   .f24-plan .plan-band h2 {
     font-size: min(16vw, 6rem);
+  }
+}
+/* Touch screens: one swipe covers a lot of distance, so the scenes are longer and play slower.
+   The same rule is in motion.js (SCENE_SCREENS.touch). */
+@media (prefers-reduced-motion: no-preference) and (min-height: 500px) and (pointer: coarse),
+  (prefers-reduced-motion: no-preference) and (min-height: 500px) and (max-width: 1023.98px) {
+  .f24-act {
+    height: calc(100lvh + clamp(6200px, 770vh, 7400px));
+  }
+  .f24-rail {
+    height: calc(100lvh + 300vw);
+  }
+}
+@media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) and (min-height: 500px) {
+  .f24-rail {
+    height: calc(100lvh + clamp(3200px, 400vh, 4400px));
   }
 }
 /* industries: names only */

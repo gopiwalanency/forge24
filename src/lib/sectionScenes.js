@@ -416,7 +416,7 @@ export function sectorWall(wall) {
       start: 'top bottom',
       end: 'bottom top',
       onUpdate: ({ progress }) => {
-        if (!held) angle += (progress - lastProgress) * 70;
+        if (!held) angle += (progress - lastProgress) * (g.width < 1024 ? 35 : 70);
         lastProgress = progress;
       },
     });

@@ -16,6 +16,14 @@ const BEATS = {
   cut: [0.5095, 0.6433],
   orb: [0.5765, 1],
 };
+// Touch screens: the scene is longer (see styles.css) and the cards get a bigger share of it.
+const TOUCH_BEATS = {
+  turn: [0, 0.1688],
+  fan: [0.1688, 0.2013],
+  prism: [0.2013, 0.5649],
+  cut: [0.5649, 0.6818],
+  orb: [0.6234, 1],
+};
 
 // The cards stand this many degrees apart, whatever their number.
 const STEP = 45;
@@ -56,7 +64,8 @@ function makeSolidLogo() {
   return solid;
 }
 
-function build(act, phone) {
+function build(act, phone, touch) {
+  const beats = touch ? TOUCH_BEATS : BEATS;
   const $ = (selector, root = act) => root.querySelector(selector);
   const { put, forget } = styleWriter();
 
@@ -258,7 +267,7 @@ function build(act, phone) {
     const goal = (resting ? Math.round(deck.wanted) : i + sine(clamp((deck.wanted - i - 0.1) / 0.8))) * STEP;
     const gap = goal - deck.angle;
     deck.angle =
-      Math.abs(gap) < 0.02 ? goal : deck.angle + gap * (1 - Math.exp(-delta / (resting ? 150 : 105)));
+      Math.abs(gap) < 0.02 ? goal : deck.angle + gap * (1 - Math.exp(-delta / (resting ? 150 : touch ? 160 : 105)));
     showCards(Math.abs(gap) < 7);
   }
   function showCards(calm) {
@@ -323,7 +332,7 @@ function build(act, phone) {
   function drawRibbon(p, shown) {
     put(ribbon, 'visibility', shown ? 'visible' : 'hidden');
     if (!shown) return;
-    const x = mix(g.W * 0.25, g.W - g.ribbonWidth * g.ribbonScale, part(p, [0, BEATS.cut[1]]));
+    const x = mix(g.W * 0.25, g.W - g.ribbonWidth * g.ribbonScale, part(p, [0, beats.cut[1]]));
     put(ghost, 'visibility', shown < 1 ? 'inherit' : 'hidden');
     put(ghost, 'opacity', +(clamp(shown * 2.4) * (1 - part(shown, [0.6, 1]))).toFixed(3));
     put(sharp, 'opacity', +part(shown, [0.5, 1]).toFixed(3));
@@ -392,18 +401,18 @@ function build(act, phone) {
 
   function draw(distance) {
     const p = clamp((distance - g.pan) / g.base);
-    const turn = part(p, BEATS.turn);
-    const cut = part(p, BEATS.cut);
+    const turn = part(p, beats.turn);
+    const cut = part(p, beats.cut);
     drawTurn(turn, Math.min(distance, g.pan));
     deck.live = turn >= 1 && cut < 1;
-    deck.wanted = part(p, BEATS.prism) * (count - 1);
-    deck.spread = inOut(part(p, BEATS.fan));
+    deck.wanted = part(p, beats.prism) * (count - 1);
+    deck.spread = inOut(part(p, beats.fan));
     if (!deck.live) deck.angle = deck.wanted * STEP;
     put(prism, 'visibility', deck.live ? 'visible' : 'hidden');
     drawRibbon(p, cut < 1 ? part(turn, [0.3, 0.85]) : 0);
     put(note, 'opacity', +(part(turn, [0.8, 1]) * (1 - part(cut, [0, 0.25]))).toFixed(3));
     drawCut(cut);
-    drawSparks(part(p, BEATS.orb), cut);
+    drawSparks(part(p, beats.orb), cut);
   }
 
   measure();
@@ -426,7 +435,7 @@ function build(act, phone) {
     const moved = settle();
     if (gap || moved) {
       shown =
-        !phone || Math.abs(gap) < 0.4 ? target : shown + gap * (1 - Math.exp(-Math.min(delta, 50) / 52));
+        !touch || Math.abs(gap) < 0.4 ? target : shown + gap * (1 - Math.exp(-Math.min(delta, 50) / 80));
       draw(shown);
     }
     turnCards(Math.min(delta, 50), Math.abs(gap) > 0.4);
@@ -452,7 +461,7 @@ function build(act, phone) {
   // Keyboard users: focusing a card brings it to the front.
   const listeners = new AbortController();
   faces.forEach((face, i) => {
-    const [from, to] = BEATS.prism;
+    const [from, to] = beats.prism;
     face
       .querySelector('a')
       .addEventListener(
@@ -481,7 +490,9 @@ function build(act, phone) {
 
 export default function homeScene(act) {
   const media = gsap.matchMedia();
-  media.add(SCENE_SCREENS, ({ conditions }) => (conditions.full ? build(act, !conditions.wide) : undefined));
+  media.add(SCENE_SCREENS, ({ conditions }) =>
+    conditions.full ? build(act, !conditions.wide, conditions.touch) : undefined,
+  );
 
   // Photos are decoded one by one while nobody is waiting for them, so none stalls the scroll.
   const later = window.requestIdleCallback ?? ((callback) => setTimeout(callback, 120));

@@ -12,6 +12,8 @@ export const finePointer = window.matchMedia('(pointer: fine)').matches;
 export const SCENE_SCREENS = {
   full: '(prefers-reduced-motion: no-preference) and (min-height: 500px)',
   wide: '(min-width: 1024px)',
+  // Swiping covers far more distance than a mouse wheel, so these screens get longer, slower scenes.
+  touch: '(max-width: 1023.98px), (pointer: coarse)',
 };
 
 // Mouse wheels are already smoothed by Lenis; touch gets a light smoothing here.
